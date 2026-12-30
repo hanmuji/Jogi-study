@@ -64,6 +64,43 @@ body.playing #ui,body.playing canvas{pointer-events:none!important}body.playing 
 .sheet text{letter-spacing:normal;white-space:pre}
 .drawScroll{touch-action:pan-x pan-y}
 @media screen{.sheet{min-width:1090px}}
+#ui>#water{inset:0;background:#e8efda;pointer-events:auto;touch-action:pan-y;overflow:auto;padding:100px 15px 66px;z-index:3}
+.waterBody{max-width:1040px;margin:auto;display:grid;grid-template-columns:1.1fr 1fr;gap:20px;align-items:start;font-size:14px;color:#163f35}
+.waterBody>div{background:#fffef8;padding:18px;border-radius:20px;box-shadow:0 4px 14px #1c4b3118;min-width:0}
+.waterHead,.waterLegend,.routeBtns{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.waterHead h2,.waterInfo h3{font-size:19px;margin:0}
+.waterHead button,.routeBtns button{font-weight:bold;background:#dfeddb;border-radius:14px;padding:6px 12px;font-size:13px}
+.waterHead button,.routeBtns button[aria-pressed=true]{background:#155945;color:white}
+.waterLegend{justify-content:space-around;font-weight:700;margin:12px 0 4px;font-size:13px}
+.waterLegend span:before{content:'';display:inline-block;width:18px;border-top:3px solid;vertical-align:middle;margin-right:4px}
+.waterLegend span:nth-child(1):before{border-top-style:dotted}.waterLegend span:nth-child(3):before{border-top-style:dashed}
+.waterMap svg{width:100%;display:block;letter-spacing:normal;max-height:68dvh}
+.routeBtns{flex-wrap:wrap;justify-content:start;margin:12px 0 18px}
+#waterStats{padding-top:14px;border-top:1px solid #d0dfd6}
+.waterInfo p{line-height:1.65;margin:10px 0 0;word-break:keep-all}
+.waterInfo .waterNote{padding:12px;border-radius:12px;background:#f4efdd}
+.waterInfo table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px;font-variant-numeric:tabular-nums}
+.waterInfo th,.waterInfo td{padding:7px 2px;border-bottom:1px solid #dae4db;text-align:left;word-break:keep-all}
+.waterInfo td:not(:first-child){white-space:nowrap}
+#ui nav button{padding:0 14px}
+@media(max-width:1150px){#ui nav button{padding:0 9px;font-size:14px;gap:5px}}
+@media(max-width:980px){#ui nav button{padding:0 9px}#ui nav button svg{display:none}}
+@media(max-width:800px){#ui>#water{padding:141px 10px 54px}.waterBody{display:flex;flex-direction:column;gap:10px}.waterBody>div{width:100%;padding:12px}.waterLegend{font-size:12px}.waterInfo table{font-size:12px}.waterLegend span:before{width:12px}.waterMap svg{max-height:62dvh}.waterHead h2{font-size:17px}}
+@media(max-width:715px){#ui nav button svg{display:block;width:16px}#ui nav button{padding:0 8px;font-size:14px}}
+@media(max-width:373px){#ui nav button svg{display:none}}
+@media(max-height:525px) and (orientation:landscape){#ui>#water{padding-top:80px}.waterMap svg{max-height:none;width:70%;margin:auto}#ui nav button svg{display:none}}
+@media print{
+ body:has(#water:not([hidden])),body:has(#water:not([hidden])) #ui,#ui>#water:not([hidden]){position:static!important;display:block!important;padding:0!important;background:white!important;overflow:visible!important;height:auto!important;width:auto!important}
+ body:has(#water:not([hidden]))>*:not(#ui),#waterPrint,.routeBtns,.waterInfo h3,#ui:has(#water:not([hidden]))>*:not(#water){display:none!important}
+ .waterBody{display:grid;grid-template-columns:285mm 230mm;gap:20mm;max-width:none;margin:14mm 20mm;font-size:22pt}
+ .waterMap svg{max-height:none;height:340mm}
+ .waterLegend,.waterHead h2{font-size:20pt}
+ .waterBody>div{box-shadow:none}
+}
+.waterHead button,.routeBtns button[aria-pressed=true]{transition:none}
+@media(min-width:716px) and (max-width:870px) and (min-height:526px){#ui>nav{top:82px}#ui>#water{padding-top:145px}#map{padding-top:144px}}
+@media(max-height:525px) and (orientation:landscape) and (max-width:740px){#ui>nav{top:68px}#ui>#water{padding-top:120px}#map{padding-top:122px}}
+@media print{#ui>#water:not([hidden]) .waterBody{display:grid!important;grid-template-columns:285mm 230mm}#water .waterMap svg{height:340mm;width:100%}}
 </style></head><body><canvas id="view" tabindex="0" aria-label="근린공원 3D 산책 화면"></canvas><div id="ui"></div><div id="loading">공원을 준비하고 있어요</div><!--
 The MIT License
 
@@ -3647,7 +3684,7 @@ void main() {
 }}}function Do(s,t,e){let n=[],i=t[s[s.length-1]];for(let r of s){let a=t[r];if(i[2]<.08!=a[2]<.08){let o=(.08-i[2])/(a[2]-i[2]);n.push([pt+N*(i[0]+o*(a[0]-i[0]))/.08,Lt-N*(i[1]+o*(a[1]-i[1]))/.08,12.5])}a[2]>=.08&&n.push([pt+N*a[0]/a[2],Lt-N*a[1]/a[2],1/a[2]]),i=a}for(let r=2;r<n.length;r++)hi(n[0],n[r-1],n[r],e)}function Uo(s,t,e,n){let i=t*J-(s.y-U.y)*q,r=i-s.h*q;if(r<.12||i<.12||t<.05)return;let a=Lt-N*(t*q+(s.y-U.y+s.h)*J)/r,o=Lt-N*(t*q+(s.y-U.y)*J)/i,l=Math.max(0,Math.ceil(a)),c=Math.min(Ee,Math.ceil(o));if(l>=c)return;let h=z(Math.floor(Math.log2(s.img[0].h*i/N/s.h)),0,s.img.length-1),{w:u,h:d,p:f}=s.img[h];for(;l<c;l++){let p=(Lt-l)/N,g=(J+p*q)/t,y=(p*J-q)/g+U.y-s.y,_=z(Math.floor(d*(1-y/s.h)),0,d-1)*u,b=pt+N*(e-s.w/2)*g,x=pt+N*(e+s.w/2)*g,L=Math.max(0,Math.ceil(b)),T=Math.min(Ht,Math.ceil(x)),M=u/(x-b),A=(L-b)*M,V=l*Ht+L,xt=g+s.bias*g*g;for(;L<T;L++,V++,A+=M)if(xt>ie[V]){let Z=f[_+(A|0)],ft=Z>>>24;if(ft<55)continue;n&&(Z=dn(Z,4293782458,n)),ft<220&&(Z=dn(Te[V],Z,ft)),ft>135&&(ie[V]=xt),Te[V]=Z}}}var be,fn;function es(s,t){be=s,fn=t}function ns(s,t,e){(!un||Ht!=t||Ee!=e)&&(Ht=s.width=t,Ee=s.height=e,pt=t/2,Lt=e/2,un=s.getContext("2d",{alpha:!1}),ci=un.createImageData(t,e),Te=new Uint32Array(ci.data.buffer),ie=new Float32Array(t*e)),N=Ee*.5/Math.tan(U.fov*Math.PI/360),It=Math.cos(U.yaw),Pt=Math.sin(U.yaw),J=Math.cos(U.pitch),q=Math.sin(U.pitch);let n=U.yaw/Gt+.36;for(let r=0;r<Ee;r++){let a=(Lt-r)/N,o=(q-a*J)/U.y,l=r*Ht,c=(J+a*q)/o;if(o<=0||c>175&&U.y<12){let b=z(Math.floor((.62-Math.atan2(J*a-q,J+q*a))*be.h/.96),0,be.h-1)*be.w;for(let x=0;x<Ht;x++){let L=(x-pt)/N,T=l+x,M=Math.floor((n+Math.atan2(L,J+a*q)/Gt+3)%1+1)%1*be.w|0;Te[T]=be.p[b+M],ie[T]=0}continue}let h=fn[z(Math.round(Math.log2(fn[0].w/160/N/o)),0,fn.length-1)],u=h.w/160,d=(U.x+14+c*Pt-pt/N/o*It)*u,f=(U.z+36-c*It-pt/N/o*Pt)*u,p=It*u/(N*o),g=Pt*u/(N*o),y=h.w-1,_=z(Math.floor((c-13)*(U.y>14?.46:1.22)),0,205);for(let b=0;b<Ht;b++,d+=p,f+=g){let x=(U.y>12||c>128)&&(f<0||f>=h.w||d<0||d>=h.w)?4289646494:h.p[((f|0)&y)*h.w+((d|0)&y)];Te[l+b]=_?dn(x,4293390289,_):x,ie[l+b]=o*.9998}}let i=[];for(let r of ui){let a=r.x-U.x,o=r.z-U.z,l=a*Pt-o*It,c=a*It+o*Pt,h=l*J+U.y*q;h+r.rad<.12||Math.abs(c)>pt/N*h+r.rad*(1+pt/N)||l>142||r.img&&l<(U.y>12?-55:.19)||r.img&&q>.96||r.img&&Math.abs(c)<r.w*.4&&l<5.3&&r.h>1.8&&U.y>2.1&&U.y<8||r.img&&r.h*N/h<1.5||i.push([l,c,r])}i.sort((r,a)=>a[0]-r[0]);for(let[r,a,o]of i){let l=z(Math.floor((r-11)*(U.y>14?.45:1.44)),0,221);if(o.img){Uo(o,r,a,l);continue}let c=o.p.map(u=>Qi(...u)),h=c.map(([u,d,f])=>[pt+N*u/f,Lt-N*d/f,1/f]);for(let[u,d]of o.tris){if(l&&d!==null&&(d=dn(d,4293782458,l)),u.some(f=>c[f][2]<.08)){u.some(f=>c[f][2]>=.08)&&Do(u,c,d);continue}hi(h[u[0]],h[u[1]],h[u[2]],d),u.length===4&&hi(h[u[0]],h[u[2]],h[u[3]],d)}}un.putImageData(ci,0,0)}var pn=[40,101,0],At=[
 ["주출입구","gate",...pn,40,99,3.6,"남쪽 주동선 · 폭 9m","남북 중심축","입구에서 중앙광장과 계단, 전망대를 한 축에 놓았어요. 길 양쪽의 나무가 광장 쪽으로 시선을 이끌어요."],
 ["중앙광장","pin",40,67,0,40,62.5,1.8,"폭 15m · 계획고 +10.3m","수목보호대 1 × 1m · 4개","서쪽 운동장과 동쪽 놀이터를 잇는 중심이에요. 북쪽을 보면 계단과 바로 옆의 지그재그 램프가 보여요."],
-["운동장","aerial",18.5,57,Math.PI,18.5,59,2,"다목적 운동공간 28 × 40m","테니스 코트 24 × 11m","남북으로 긴 코트 두 면을 나란히 배치했어요. 코트 사이와 가장자리의 배수로를 찾아보세요."],
+["운동장","aerial",18.5,57,Math.PI,18.5,59,2,"다목적 운동공간 28 × 40m","테니스 코트 24 × 11m","남북으로 긴 코트 두 면을 나란히 배치했어요. 코트 밑 맹암거와 남쪽 집수정 연결은 배수도에서 볼 수 있어요."],
 ["놀이터","person",49.7,68.25,2.91,59.5,76,3.6,"놀이시설 6종","탄성 포장 · 배수시설","중앙광장에서 음수대 옆으로 들어와 놀이기구 타기 버튼을 눌러 직접 타 보세요. 3연식 시소, 2연식 그네, 두 줄 미끄럼틀, 4단 철봉, 정글짐, 회전무대를 둘러보세요."],
 ["전망쉼터","eye",40,36,Math.PI,37,36,3.6,"전망 및 휴게공간 · +14.5m","퍼걸러 3 × 5m · 2개","남쪽으로 시선을 돌리면 광장과 주출입구가 한 줄로 보여요. 공원 전체에 벤치 20개와 음수대 1개를 배치했어요."],
 ["산책로","walk",68,29,.65,66,31,3,"순환 산책로 · 폭 2m","북동쪽 산책 출입구","전망대에서 숲을 따라 내려가면 동쪽 부출입구와 만나요. 경사지에 모아 심은 관목과 경계의 상록수를 살펴보세요."],
@@ -3777,10 +3814,11 @@ function paving(){
  for(let [x,y,r,c]of [[53.5,71.3,3.8,'#ff996e'],[64,71.3,3.6,'#80ccbc'],[53.5,82,3.6,'#77bcb7'],[67.7,82,2.7,'#f7a46c'],[62.7,82,2.3,'#ffe596']])E(w,x,y,r,r,c);
  W(47.45,66.45,1.1,3.5,'#ffcc87');
  W(46,64.75,1.3,1.25,'#d4c3a3');
- for(const [x,y,len]of [[18.5,54,40],[48,70,17],[71,66,21],[34.7,70,35]]){
+ for(const [x,y,len]of [[48,70,17],[71,63.7,23.3],[34,55,14]]){
   W(x-.12,y,.24,len,'#687876');for(let j=0;j<len;j+=.15)W(x-.12,y+j,.24,.05,'#b1beb7')
  }
- for(let [x,y]of [[18.5,94],[48,87],[71,87],[79.6,104.6]]){W(x-.32,y-.32,.64,.64,'#313d40');for(let j=-2;j<=2;j++)W(x+j*.1-.025,y-.25,.05,.5,'#a7aca6')}
+ stripe([[0,107],[82,107],[82,65]],'#4f6664',.36);
+ for(let [x,y]of [[18.5,94],[48,87],[71,87],[82,107],[34,55],[34,69],[56.5,55],[71,63.7],[48,70],[34,42.4],[18.5,54]]){W(x-.32,y-.32,.64,.64,'#313d40');for(let j=-2;j<=2;j++)W(x+j*.1-.025,y-.25,.05,.5,'#a7aca6')}
  for(let i=0;i<42000;i++)E(w,m(0,80),m(0,105),m(.015,.084),m(.012,.05),I(['#fffdcc31','#1e53421c']));
 }
 function facilities(){
@@ -3925,7 +3963,7 @@ function vi(s,t=false){
 }
 function ds(s,t,e,n,i,r,a,o){let[l,c]=ke(t,e,n),[,h]=ke(t,e+1.83,n);s.save();let u=(c-h)/342;if(u<0||!isFinite(u)){s.restore();return}s.translate(l,c),s.scale(u,u);let d=s.createRadialGradient(0,0,0,0,0,111);d.addColorStop(0,"#46250891"),d.addColorStop(.45,"#54342761"),d.addColorStop(1,"#392d1600"),!ride&&E(s,39,0,111,25,d,.083);let f=Math.sin(i)*r;s.translate(0,(ride?.sit?94:0)-342-8*Math.abs(f)+(ke(t,e+hopY,n)[1]-c)/u),s.lineCap="round",s.lineJoin="round";let p="#fff7d6",g="#654029",y="#492c26",_="#542d25",b="#f5b178";function x(M,A,V,xt,Z,ft){mt(s,M,A,V,xt,Z,ft)}for(let M of[-1,1]){let A=f*M,V=M*28;s.save(),s.translate(V,234),s.rotate(ride?.sit?-M*.37:A*.18),s.scale(1,1+A*.12),x(-14,9,28,63,13,$(s,13,61,"#bb643e",b,"#fedb9e")),x(-15,50,30,38,6,p),x(-15,54,30,5,7,"#e48243"),x(-20,74,41,34,11,y),x(-18,68,36,32,10,"#94512b"),x(-16,76,33,20,8,"#b66c37"),x(-20,96,41,7,3,"#3e2c23"),s.restore()}x(-54,194,108,58,25,"#25484c");for(let M of[-1,1])s.save(),s.translate(M*27,221),s.rotate(M*.063),x(-25,0,51,46,8,"#304a51"),x(-26,39,53,7,3,"#557277"),s.restore();x(-52,123,104,108,28,$(s,140,230,"#efb87a","#ffefbd","#ffd587"));for(let M of[-1,1])s.save(),s.translate(M*49,148),s.rotate(ride?.arms?-M*2.57:ride?.id===1?-M*1.93:-M*.22-M*f*.33),x(-14,27,28,58,14,$(s,32,90,"#cb7649","#ffc68d","#ffb579")),E(s,0,84,15,17,b),x(-20,-6,41,52,15,"#f9da95"),x(-21,34,42,10,4,p),s.restore();let L=Math.cos(a)>=-.3;s.save(),s.translate(Math.sin(a)*11,0),E(s,0,105,69,63,_);for(let M=-3;M<=3;M++)E(s,M*17,138-Math.abs(M)*3,18,26,T(M));function T(M){return["#73402a","#603024","#472521"][Math.abs(M)%3]}for(let M of[-1,1])E(s,M*62,122,13,15,b),E(s,M*63,124,7,8,"#d57b55");if(!L){E(s,0,106,63,56,b);for(let M of[-1,1])E(s,M*30,117,6,10,y),E(s,M*39,132,11,5,"#e99571");Ut(s,[[-5,137],[0,140],[5,137]],y,3)}if(s.rotate(.028),E(s,1,86,96,27,"#9c5423"),E(s,0,81,97,29,$(s,51,104,"#ffda68","#f0a32b","#eb8a1e")),E(s,-3,76,95,29,$(s,52,104,"#ffe990","#fbc34e","#ffdb69")),x(-61,11,122,80,31,$(s,9,88,"#ffec8b","#ffca4a","#f69824")),E(s,0,61,62,20,"#a45b29"),x(-62,49,124,19,7,"#985227"),E(s,0,48,62,19,"#f5a129"),x(-61,19,122,38,11,$(s,16,59,"#ffda58","#ffac28")),E(s,-1,22,58,17,"#ffe278"),Ut(s,[[-50,27],[-45,41],[-44,47]],"#ffef9a",5),x(33,56,16,13,2,"#e2a85c"),x(36,58,10,8,1,"#874a2c"),s.restore(),L){s.save(),s.translate(-Math.sin(a)*23,0),x(-47,151,94,89,19,"#452d27");for(let M of[-1,1])x(M*46-10,181,21,45,7,"#704128"),x(M*46-11,182,22,14,5,"#d27835");x(-45,146,90,89,20,$(s,156,233,"#9e5226","#c77934","#914321")),x(-43,214,86,20,10,"#804026"),x(-37,184,74,41,9,"#8a4423"),x(-35,184,70,36,9,"#e08a38"),x(-45,146,90,43,14,$(s,150,189,"#f3a84b","#d57727"));for(let M of[-1,1])x(M*25-5,151,10,51,3,"#794023"),x(M*25-6,185,12,12,2,"#fadd8c"),x(M*25-4,188,8,6,1,"#733c23");x(-10,161,20,13,3,"#fff0bd"),ot(s,[[-7,172],[0,163],[7,172]],"#b57632"),x(-53,132,106,25,13,$(s,132,157,"#abdeb3","#51a491","#20695d"));for(let M of[-1,1])x(31*M-5,132,10,25,3,"#6c3924"),E(s,M*49,145,6,12,"#428c80"),E(s,M*49,145,3,7,"#1c655f");s.restore()}s.restore()}var Xo={walk:"M14 5a1.6 1.6 0 1 1 0-3.2A1.6 1.6 0 0 1 14 5ZM6 12l1-4 5-1 3 5 4 1M13 9l-2 6 4 3 1 4M10 16l-2 4-4 1",aerial:"m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5",plan:"m2 5 6-2 8 3 6-2v15l-6 2-8-3-6 2zM8 3v15M16 6v15",pin:"M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0",info:"M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM12 11v6M12 7.2v.2",help:"M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM9 9a3 3 0 1 1 4.5 2.6Q12 12.5 12 14M12 17h.01",full:"M3 9V4q0-1 1-1h5m6 0h5q1 0 1 1v5m0 6v5q0 1-1 1h-5m-6 0H4q-1 0-1-1v-5",small:"M9 3v6H3m18 0h-6V3M3 15h6v6m6 0v-6h6",mouse:"M5 9c0-9 14-9 14 0v6c0 9-14 9-14 0zM12 6v4",eye:"M2 12Q12-4 22 12 12 28 2 12ZM15.5 12a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0",person:"M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM5 21v-2a7 6 0 0 1 14 0v2Z",home:"M3 12a9 9 0 1 1 2.5 6M3 4v8h7",minus:"M5 12h14",plus:"M5 12h14M12 5v14",close:"M6 6l12 12M18 6 6 18",tent:"M3 20 14 3m-4 0 11 17H3l9-12 9 12m-13 0 4-7 4 7",tree:"M12 21v-5m-5 2c-5 0-6-7-2-9 0-9 13-9 13-1 6 2 4 10-1 10z",water:"M2 8q2.5-3 5 0t5 0 5 0 5 0M2 13q2.5-3 5 0t5 0 5 0 5 0M2 18q2.5-3 5 0t5 0 5 0 5 0",house:"m2 11 10-8 10 8M5 9v12h14V9M10 21v-7h4v7",car:"m4 10 2-6h12l2 6m1 8H3v-6l1-2h16l1 2zM3 18v2h2v-2m14 0v2h2v-2M6 14h2m8 0h2",gate:"M3 20V7h18v13M2 7l2-4h16l2 4m-8 13v-5h3v5M7 10h10",bath:"M3 18v-9c0-7 7-8 10-4m-2 3 5-5 4 8zM11 14v2m5 0v2m4-2v2m-8 1v2",flag:"M5 22V4q4-3 8-1t7 0v11q-3 2-7 0t-8 0",layers:"M3 4h13v10H3zM7 18h13V8M10 22h13V12",compass:"m12 2 7 19-7-4-7 4z",expand:"M4 10V4h6m4 16h6v-6m-6-10h6v6M4 14v6h6",route:"M6 10a3 3 0 1 1 0-6 3 3 0 1 1 0 6Zm12 10a3 3 0 1 1 0-6 3 3 0 1 1 0 6ZM9 7h6c6 0 6 5 0 5H9c-6 0-6 5 0 5h6"},it=(s,t=21)=>'<svg width="'+t+'" height="'+t+'" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.95"><path d="'+Xo[s]+'"/></svg>',qo='<svg viewBox="0 0 54 54" width="48" height="48"><circle cx="34" cy="14" r="8" fill="#ffde87"/><path d="M3 43 19 5l17 38" fill="#a3da8b"/><path d="M17 44 33 21l17 23" fill="#5cba95"/><path d="M6 46h44M15 37h19m-14-6h16m-12-6h14" stroke="#fff4d1" stroke-width="3"/></svg>',Kt=(s,t,e,n="round")=>'<button class="'+n+'" id="'+s+'" title="'+e+'" aria-label="'+e+'">'+it(t)+"</button>",Yo=["산책","조감도","평면도"],xi=["#e5842a","#5a9228","#278ebb","#9c6438","#536b83","#8c6146","#3a8679","#2987ac","#208164"];function ps(){document.querySelector("#ui").innerHTML=`
  <div class="brand glass">${qo}<div><h1>뾰족근린공원</h1><div>조경기사 실기 · 2007년 2회</div></div></div>
- <nav class="glass" aria-label="시점 선택">${Yo.map((s,t)=>'<button data-mode="'+t+'">'+it(["walk","aerial","plan"][t])+s+"</button>").join("")}</nav>
+ <nav class="glass" aria-label="시점 선택">${Yo.map((s,t)=>'<button data-mode="'+t+'">'+it(["walk","aerial","plan"][t])+s+"</button>").join("")}<button id="waterTab" aria-pressed="false"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2Q5 11 5 15a7 7 0 0 0 14 0Q19 11 12 2Z M9 15q0 3 3 3"/></svg>배수도</button></nav>
  <div id="top">${Kt("pins","pin","장소 이름 숨기기")}${Kt("help","help","조작 방법")}${Kt("full","full","전체 화면")}</div>
  <div id="markers">${At.map(([s,t],e)=>'<button class="marker" data-info="'+e+'" style="--c:'+xi[e]+'">'+it(t,18)+s+"</button>").join("")}</div>
  <button id="mini" title="평면도 열기"><div id="smallMap"><canvas width="320" height="420"></canvas><b>N</b><i></i></div><div class="where">${it("pin",17)}<span>근린공원</span>${it("expand",16)}</div></button>
@@ -3944,7 +3982,7 @@ function jumpNow(){
  hopTime=.72;st=true;
 }
 function land(){hopTime=hopY=0;st=true}
-function Pe(s){finishRide();land();R("#hop").hidden=!!s;if(H=s,bn(),document.body.dataset.mode=s,Zo.hidden=s!==2,Ie("nav [data-mode]").forEach((t,e)=>{t.classList.toggle("active",s==e),t.setAttribute("aria-pressed",s==e)}),R("#pace").hidden=!!s,R("#pov").hidden=!!s,R("#home").hidden=s===2,R("#mini").hidden=s===2,R("#aerialAct").hidden=s!==1,R("#markers").hidden=s===2||!Wt,R("#controls").hidden=s===2,R("#controls").innerHTML=s===0?ms:it("mouse",18)+" 드래그로 회전 <em></em> 휠로 확대·축소 <em></em> 지면을 눌러 산책",s===2)for(let t of Ie("#paper .marker"))t.hidden=!Wt;st=!0}function bn(){le={},Ce=[0,0],We=0,bi=null,R("#stick i").style.transform="none",Si=0,lt=null,st=!0}function Ti(s,t,e=0){finishRide();G=s,k=t,Ct=e,ce=.205,yn=5.26,Pe(0),qe()}function Ko(s){let[t,,e,n,i]=At[s];Ti(e,n,i),Qt(t+" 도착")}function Ss(s){if(!s||s[0]<0||s[0]>80||s[1]<0||s[1]>105)return Qt("근린공원 안쪽을 선택해 줘");for(let t=0;t<6;t+=.45)for(let e=0;e<6.28;e+=.45){let n=s[0]+t*Math.sin(e),i=s[1]+t*Math.cos(e);if(!He(n,i)){Ti(n,i,t?Math.atan2(s[0]-n,i-s[1]):0),Qt(t?"가까운 빈자리로 이동했어":"산책 위치를 옮겼어");return}}Qt("물가나 건물이 아닌 곳을 선택해 줘")}var bs;function Ai(s){finishRide();land();he.hidden&&(bs=document.activeElement),bn(),he.hidden=Ei.hidden=!1,Jo.innerHTML=s,he.scrollTop=0,R("#close").focus()}function qe(){he.hidden||(he.hidden=Ei.hidden=!0,bs?.focus({preventScroll:!0}))}function jo(s){let[t,e,n,i,r,a,o,l,c,h,u]=At[s];Ai("<h2>"+t+'</h2><div class="fact">'+it(e)+" "+c+'</div><div class="fact">'+it("plan")+" "+h+"</div><p>"+u+'</p><button class="wide" data-jump="'+s+'">'+it("walk")+"여기서 산책하기</button>")}function Es(){oe=!oe;let s=R("#pace"),t=oe?"빠른 걷기":"보통 걷기";s.setAttribute("aria-pressed",String(oe)),s.title=oe?"보통 걷기로 전환 (F)":"빠른 걷기로 전환 (F)",s.querySelector("span").textContent=t,Qt(t),ct.focus({preventScroll:!0})}function Qo(){Ai('<h2>빠른 이동</h2><div class="dest">'+At.map(([s,t],e)=>'<button data-jump="'+e+'" style="--c:'+xi[e]+'">'+it(t,22)+s+"</button>").join("")+"</div>")}function Ts(){Ai('<h2>산책 가이드</h2><p>평면도에서 <b>시험 도면 · 수량표</b>를 누르면 설계개념도, 시설물배치도, 배식설계도를 볼 수 있어요.</p><p><b>놀이터</b>　빠른 이동에서 놀이터를 고른 뒤 놀이기구 타기를 눌러요. 내리기 또는 Esc로 산책을 계속할 수 있어요.</p><p><b>이동</b>　W A S D 또는 방향키를 눌러 걸어. 처음에는 빠른 걷기로 시작해. 오른쪽 속도 버튼이나 F키로 보통 걷기와 빠른 걷기를 바꿀 수 있어. Shift를 누른 채 움직이면 달릴 수 있어. 점프는 스페이스바나 오른쪽 점프 버튼을 눌러. 걸으면서도 뛸 수 있어. 휴대폰에선 왼쪽 조이스틱을 밀어 줘.</p><p><b>시점</b>　빈 화면을 드래그해 주위를 둘러보고, 휠이나 두 손가락으로 거리를 조절해. 눈 모양을 누르면 1인칭과 3인칭이 전환돼.</p><p><b>조감도 · 평면도</b>　원하는 곳을 누르면 그 위치로 이동해. 장소 이름을 누르면 시험 규격과 배치 설명이 나와.</p><p><b>단축키</b>　V 시점 전환 · M 지도 · R 처음 위치 · Esc 닫기</p><small>2007년 2회 조경기사 실기 근린공원설계 도면을 참고한 학습용 모형입니다. 남쪽 폭 80m, 서쪽 길이 60m, 동쪽 길이 105m예요. 손도면의 식재 위치와 세부 지형, 시설물 형태는 추정해 표현했습니다.</small><button id="okay" class="wide">확인</button>')}function As(){H===1?(fe=40,de=55,Rt=-.145,jt=1.055,ue=119,st=!0):(ut=!1,ws(),Ti(...pn))}function ws(){R("#pov").innerHTML=it(ut?"person":"eye"),R("#pov").title=ut?"3인칭 시점":"1인칭 시점",R("#pov").setAttribute("aria-label",R("#pov").title)}function Cs(){ut=!ut,ce=ut?.271:.205,ws(),Qt(ut?"1인칭 시점":"3인칭 시점"),st=!0}function Sn(s){if(H===1)ue=z(ue*s,18,195);else if(ut){Qt("3인칭에서 카메라 거리를 조절할 수 있어");return}else yn=z(yn*s,2.75,10);st=!0}function tl(){Wt=!Wt,R("#markers").hidden=!Wt||H===2,R("#pins").classList.toggle("off",!Wt),R("#pins").title=Wt?"장소 이름 숨기기":"장소 이름 표시",R("#pins").setAttribute("aria-label",R("#pins").title),Ie("#paper .marker").forEach(s=>s.hidden=!Wt),st=!0}var yi=!1;function el(){yi=!!document.fullscreenElement,R("#full").innerHTML=it(yi?"small":"full"),R("#full").title=yi?"전체 화면 종료":"전체 화면",R("#full").setAttribute("aria-label",R("#full").title),st=!0}async function nl(){try{document.fullscreenElement?await document.exitFullscreen():await document.documentElement.requestFullscreen()}catch{Qt("이 브라우저에서는 전체 화면을 지원하지 않아")}}document.addEventListener("fullscreenchange",el);R("#hop").addEventListener("pointerdown",e=>{if(e.button===0){e.preventDefault();jumpNow()}});
+function Pe(s){R("#water").hidden=true;R("#go").hidden=false;R("#waterTab").classList.remove("active");R("#waterTab").setAttribute("aria-pressed","false");finishRide();land();R("#hop").hidden=!!s;if(H=s,bn(),document.body.dataset.mode=s,Zo.hidden=s!==2,Ie("nav [data-mode]").forEach((t,e)=>{t.classList.toggle("active",s==e),t.setAttribute("aria-pressed",s==e)}),R("#pace").hidden=!!s,R("#pov").hidden=!!s,R("#home").hidden=s===2,R("#mini").hidden=s===2,R("#aerialAct").hidden=s!==1,R("#markers").hidden=s===2||!Wt,R("#controls").hidden=s===2,R("#controls").innerHTML=s===0?ms:it("mouse",18)+" 드래그로 회전 <em></em> 휠로 확대·축소 <em></em> 지면을 눌러 산책",s===2)for(let t of Ie("#paper .marker"))t.hidden=!Wt;st=!0}function bn(){le={},Ce=[0,0],We=0,bi=null,R("#stick i").style.transform="none",Si=0,lt=null,st=!0}function Ti(s,t,e=0){finishRide();G=s,k=t,Ct=e,ce=.205,yn=5.26,Pe(0),qe()}function Ko(s){let[t,,e,n,i]=At[s];Ti(e,n,i),Qt(t+" 도착")}function Ss(s){if(!s||s[0]<0||s[0]>80||s[1]<0||s[1]>105)return Qt("근린공원 안쪽을 선택해 줘");for(let t=0;t<6;t+=.45)for(let e=0;e<6.28;e+=.45){let n=s[0]+t*Math.sin(e),i=s[1]+t*Math.cos(e);if(!He(n,i)){Ti(n,i,t?Math.atan2(s[0]-n,i-s[1]):0),Qt(t?"가까운 빈자리로 이동했어":"산책 위치를 옮겼어");return}}Qt("물가나 건물이 아닌 곳을 선택해 줘")}var bs;function Ai(s){finishRide();land();he.hidden&&(bs=document.activeElement),bn(),he.hidden=Ei.hidden=!1,Jo.innerHTML=s,he.scrollTop=0,R("#close").focus()}function qe(){he.hidden||(he.hidden=Ei.hidden=!0,bs?.focus({preventScroll:!0}))}function jo(s){let[t,e,n,i,r,a,o,l,c,h,u]=At[s];Ai("<h2>"+t+'</h2><div class="fact">'+it(e)+" "+c+'</div><div class="fact">'+it("plan")+" "+h+"</div><p>"+u+'</p><button class="wide" data-jump="'+s+'">'+it("walk")+"여기서 산책하기</button>")}function Es(){oe=!oe;let s=R("#pace"),t=oe?"빠른 걷기":"보통 걷기";s.setAttribute("aria-pressed",String(oe)),s.title=oe?"보통 걷기로 전환 (F)":"빠른 걷기로 전환 (F)",s.querySelector("span").textContent=t,Qt(t),ct.focus({preventScroll:!0})}function Qo(){Ai('<h2>빠른 이동</h2><div class="dest">'+At.map(([s,t],e)=>'<button data-jump="'+e+'" style="--c:'+xi[e]+'">'+it(t,22)+s+"</button>").join("")+"</div>")}function Ts(){Ai('<h2>산책 가이드</h2><p>배수도에서 경로를 고르면 예상 흐름과 구간별 낙차를 확인할 수 있어요.</p><p>평면도에서 <b>시험 도면 · 수량표</b>를 누르면 설계개념도, 시설물배치도, 배식설계도를 볼 수 있어요.</p><p><b>놀이터</b>　빠른 이동에서 놀이터를 고른 뒤 놀이기구 타기를 눌러요. 내리기 또는 Esc로 산책을 계속할 수 있어요.</p><p><b>이동</b>　W A S D 또는 방향키를 눌러 걸어. 처음에는 빠른 걷기로 시작해. 오른쪽 속도 버튼이나 F키로 보통 걷기와 빠른 걷기를 바꿀 수 있어. Shift를 누른 채 움직이면 달릴 수 있어. 점프는 스페이스바나 오른쪽 점프 버튼을 눌러. 걸으면서도 뛸 수 있어. 휴대폰에선 왼쪽 조이스틱을 밀어 줘.</p><p><b>시점</b>　빈 화면을 드래그해 주위를 둘러보고, 휠이나 두 손가락으로 거리를 조절해. 눈 모양을 누르면 1인칭과 3인칭이 전환돼.</p><p><b>조감도 · 평면도</b>　원하는 곳을 누르면 그 위치로 이동해. 장소 이름을 누르면 시험 규격과 배치 설명이 나와.</p><p><b>단축키</b>　V 시점 전환 · M 지도 · R 처음 위치 · Esc 닫기</p><small>2007년 2회 조경기사 실기 근린공원설계 도면을 참고한 학습용 모형입니다. 남쪽 폭 80m, 서쪽 길이 60m, 동쪽 길이 105m예요. 손도면의 식재 위치와 세부 지형, 시설물 형태는 추정해 표현했습니다.</small><button id="okay" class="wide">확인</button>')}function As(){H===1?(fe=40,de=55,Rt=-.145,jt=1.055,ue=119,st=!0):(ut=!1,ws(),Ti(...pn))}function ws(){R("#pov").innerHTML=it(ut?"person":"eye"),R("#pov").title=ut?"3인칭 시점":"1인칭 시점",R("#pov").setAttribute("aria-label",R("#pov").title)}function Cs(){ut=!ut,ce=ut?.271:.205,ws(),Qt(ut?"1인칭 시점":"3인칭 시점"),st=!0}function Sn(s){if(H===1)ue=z(ue*s,18,195);else if(ut){Qt("3인칭에서 카메라 거리를 조절할 수 있어");return}else yn=z(yn*s,2.75,10);st=!0}function tl(){Wt=!Wt,R("#markers").hidden=!Wt||H===2,R("#pins").classList.toggle("off",!Wt),R("#pins").title=Wt?"장소 이름 숨기기":"장소 이름 표시",R("#pins").setAttribute("aria-label",R("#pins").title),Ie("#paper .marker").forEach(s=>s.hidden=!Wt),st=!0}var yi=!1;function el(){yi=!!document.fullscreenElement,R("#full").innerHTML=it(yi?"small":"full"),R("#full").title=yi?"전체 화면 종료":"전체 화면",R("#full").setAttribute("aria-label",R("#full").title),st=!0}async function nl(){try{document.fullscreenElement?await document.exitFullscreen():await document.documentElement.requestFullscreen()}catch{Qt("이 브라우저에서는 전체 화면을 지원하지 않아")}}document.addEventListener("fullscreenchange",el);R("#hop").addEventListener("pointerdown",e=>{if(e.button===0){e.preventDefault();jumpNow()}});
 R("#hop").addEventListener("click",e=>{if(e.detail===0)jumpNow()});
 var il={pace:Es,help:Ts,go:Qo,home:As,pov:Cs,pins:tl,full:nl,mini:()=>Pe(2),zin:()=>Sn(.84),zout:()=>Sn(1.19),close:qe,okay:qe};document.addEventListener("click",s=>{let t=s.target.closest("button");if(s.target===Ei)return qe();if(t)if(t.dataset.mode!=null){let e=+t.dataset.mode;e===1&&H!==1&&(fe=40,de=55,ue=119,jt=1.055,Rt=-.145),Pe(e)}else t.dataset.info!=null?jo(+t.dataset.info):t.dataset.jump!=null?Ko(+t.dataset.jump):il[t.id]?.()});R("#paper canvas").onclick=s=>{let t=s.currentTarget.getBoundingClientRect();Ss([(s.clientX-t.left)/t.width*80,(s.clientY-t.top)/t.height*105])};var lt=null,Le={},Xe=0;function wi(){let s=Object.values(Le);return s.length>=2?Math.hypot(s[0][0]-s[1][0],s[0][1]-s[1][1]):0}ct.onpointerdown=s=>{ct.focus({preventScroll:!0}),ct.setPointerCapture(s.pointerId),Le[s.pointerId]=[s.clientX,s.clientY],Xe=wi(),lt={x:s.clientX,y:s.clientY,turn:0,id:s.pointerId,pan:s.button===2||s.shiftKey}};ct.onpointermove=s=>{if(!lt||!Le[s.pointerId])return;Le[s.pointerId]=[s.clientX,s.clientY];let t=wi();if(Xe&&t){Sn(Xe/t),Xe=t,lt.turn=20;return}if(s.pointerId!==lt.id)return;let e=s.clientX-lt.x,n=s.clientY-lt.y;lt.x=s.clientX,lt.y=s.clientY,lt.turn+=Math.abs(e)+Math.abs(n),H?lt.pan?(fe=z(fe-(e*Math.cos(Rt)+n*Math.sin(Rt))*ue/innerHeight,0,80),de=z(de-(e*Math.sin(Rt)-n*Math.cos(Rt))*ue/innerHeight,0,105)):(Rt-=e*.006,jt=z(jt-n*.004,.3,1.49)):(Ct-=e*.005,ce=z(ce-n*.0035,ut?-.65:-.12,ut?1.22:.95)),st=!0,Re=performance.now()+145};ct.oncontextmenu=s=>s.preventDefault();ct.onpointerup=ct.onpointercancel=s=>{delete Le[s.pointerId],Xe=wi(),lt&&s.pointerId===lt.id&&(s.type==="pointerup"&&H===1&&lt.turn<5&&(()=>{let x=s.clientX*ct.width/innerWidth,y=s.clientY*ct.height/innerHeight,p=ts(x,y);for(let j=0;j<5&&p;j++)p=ts(x,y,ss(...p));Ss(p)})(),lt=null,st=!0,Re=0)};ct.onwheel=s=>{s.preventDefault(),Sn(Math.exp(z(s.deltaY,-125,125)*.0016)),Re=performance.now()+148};var pe=R("#stick");function Rs(s){if(s.pointerId!==bi)return;let t=pe.getBoundingClientRect(),e=(s.clientX-t.x)/t.width*2-1,n=(s.clientY-t.y)/t.height*2-1,i=Math.max(.64,Math.hypot(e,n));Ce=[e/i,-n/i],pe.firstChild.style.transform="translate("+Ce[0]*35+"px,"+-Ce[1]*35+"px)"}pe.onpointerdown=s=>{pe.setPointerCapture(bi=s.pointerId),Rs(s)};pe.onpointermove=Rs;pe.onpointerup=pe.onpointercancel=()=>{bn()};addEventListener("blur",()=>{bn(),Le={}});addEventListener("resize",()=>{st=!0});addEventListener("keydown",s=>{if(s.code==="Escape"){he.hidden?H&&Pe(0):qe();return}if(!he.hidden){if(s.key==="Tab"){let t=Ie("#panel button");s.shiftKey&&document.activeElement===t[0]?(s.preventDefault(),t.at(-1).focus()):!s.shiftKey&&document.activeElement===t.at(-1)&&(s.preventDefault(),t[0].focus())}return}if(s.code==="Space"&&!H&&!s.altKey&&!s.ctrlKey&&!s.metaKey){s.preventDefault();if(!s.repeat)jumpNow();return}s.ctrlKey||s.altKey||s.metaKey||(s.code.startsWith("Arrow")&&s.preventDefault(),le[s.code]=!0,s.repeat||(s.code==="KeyM"&&Pe(H===2?0:2),s.code==="KeyV"&&!H&&Cs(),s.code==="KeyR"&&As(),s.code==="KeyF"&&H===0&&Es(),s.code==="KeyH"&&Ts()))});addEventListener("keyup",s=>le[s.code]=!1);var xs=performance.now();function Is(s){let t=z((s-xs)/1e3,.001,.095);xs=s;if(ride){tickRide(t);vs(true);requestAnimationFrame(Is);return}if(hopTime>0){
  hopTime=Math.max(0,hopTime-t);
@@ -4010,6 +4048,85 @@ function tickRide(dt){
 }
 window.addEventListener('keydown',e=>{if(ride){if(e.code==='Escape')finishRide();e.stopImmediatePropagation();e.preventDefault()}},true)
 
+const drains={
+ T:[34,42.4,13.5,'전망쉼터'],F:[34,55,9.5,'계단 옆 집수정'],Q:[34,69,9.3,'광장 서측'],R:[34,107,8.61,'남측 합류 ②'],
+ A:[18.5,54,9.3,'운동장 북측'],B:[18.5,94,8.9,'운동장 집수정'],C:[18.5,107,8.77,'남측 합류 ①'],
+ P:[48,70,9.3,'광장 동측'],L:[48,87,9.05,'놀이터 서측'],D:[48,107,8.47,'남측 합류 ③'],
+ H:[56.5,55,9.52,'램프 하부'],E:[71,63.7,9.32,'동쪽 길'],J:[71,87,9.03,'놀이터 동측'],K:[71,107,8.35,'남측 합류 ④'],
+ W:[0,107,8.96,'기존 남측 수로'],N:[82,65,8.7,'기존 동측 수로'],M:[82,107,8.24,'남동 배수맨홀']
+};
+const flowRoutes=[['운동장','ABCRDKM'],['전망·광장','TFQRDKM'],['놀이터 서쪽','PLDKM'],['램프·동쪽','HEJKM'],['기존 남측','WCRDKM'],['기존 동측','NM']];
+const drainEdges={AB:0,BC:2,TF:2,FQ:1,QR:2,PL:1,LD:2,HE:2,EJ:1,JK:2,WC:3,CR:3,RD:3,DK:3,KM:3,NM:3};
+const drainColors=['#ad4b13','#0077b6','#553abc','#126156'];
+function waterNetwork(big=false){
+ let result='',size=big?1:.57;
+ function arrow(a,b,col,w,dash='',freq=1){
+  let [x,y]=a,[u,v]=b,angle=Math.atan2(v-y,u-x)*180/Math.PI;
+  let el=`<path d="M${x} ${y}L${u} ${v}" fill="none" stroke="${col}" stroke-width="${w*size}" stroke-dasharray="${dash||'none'}"/>`;
+  for(let j=0;j<freq;j++){
+   let f=(j+.56)/freq;
+   el+=`<path transform="translate(${x+(u-x)*f} ${y+(v-y)*f}) rotate(${angle}) scale(${size})" d="M1.2 0L-1.02 -1.05L-.62 0L-1.02 1.05Z" fill="${col}"/>`
+  }return el
+ }
+ for(let [edge,kind] of Object.entries(drainEdges)){
+  let a=drains[edge[0]],b=drains[edge[1]],c=drainColors[kind];
+  result+='<g data-flow="'+edge+'">';
+  if(edge==='AB')for(let j=0;j<5;j++){
+   let y=56+j*7.3;
+   for(let x of [6,31.8])result+=arrow([x,y],[18.5,y+5.5],c,.46,'1 .5')
+  }
+  result+=arrow(a,b,c,kind===3?1.06:.69,['1 .52','','1.8 .8',''][kind],Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/22))+'</g>'
+ }
+ for(let [id,[x,y]] of Object.entries(drains)){
+  let c=id==='M'?'#142d35':'#154a55',r=(id==='M'?1.8:1)*size;
+  if(id==='M')result+=`<rect x="${x-r}" y="${y-r}" width="${2*r}" height="${2*r}" fill="${c}"/><path d="M${x-r} ${y-r}l${2*r} ${2*r}m0 ${-2*r}l${-2*r} ${2*r}" stroke="white" stroke-width=".4"/>`;
+  else result+=`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="white" stroke-width=".28"/>`
+ }
+ return result
+}
+function drainMap(){
+ const label=(x,y,t,s=2.55,c='#163d36')=>`<text x="${x}" y="${y}" font-size="${s}" font-weight="720" text-anchor="middle" fill="${c}" stroke="#fffdf5" stroke-width=".8" paint-order="stroke">${t}</text>`;
+ let g='<svg viewBox="-5 -4 94 121" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="북쪽 전망쉼터와 운동장, 놀이공간에서 남동 배수맨홀로 흐르는 배수 계획"><path d="M0 45L80 0V105H0Z" fill="#e4efdb" stroke="#78927d" stroke-width=".33"/>';
+ for(let p of parkPaths)g+='<polyline points="'+p.map(v=>v.join(',')).join(' ')+'" fill="none" stroke="#fff9e6" stroke-width="2"/>';
+ for(let [x,y,w,h,c] of [[35.5,70,9,35],[47.5,60,32.5,4],[32.5,55,15,15],[28,31.4,20,11],[38,42.4,4,12.6],[42,42.4,14,12.6],[5,54,28,40,'#c4e1d4'],[6,68,11,24,'#d6ebe7'],[20,68,11,24,'#d6ebe7'],[48,66,23,21,'#ffe1ac']])g+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c||'#f8eacf'}" stroke="#9b9e89" stroke-width=".18"/>`;
+ for(let j=0;j<8;j++)g+='<path d="M38 '+(43+j*1.5)+'h4" stroke="#ad9b84" stroke-width=".26"/>';
+ g+='<path d="M43 55V53H55V50H43V47H55V44H43V42" stroke="#ad9b84" stroke-width=".45" fill="none"/>';
+ const lines=[[[0,72],[7,75],[15,75],[32,71],[53,70],[65,67],[80,64]],[[0,66],[10,69],[38,65],[59,66],[80,57]],[[0,61],[10,65],[20,62],[42,62],[60,59],[80,52]],[[0,54],[10,59],[22,56],[46,56],[63,50],[80,47]],[[0,50],[27,51],[40,51],[53,48],[58,45],[80,40]],[[6,41.7],[20,45],[32,45],[62,36],[80,31]],[[21,33.2],[26,34],[46,31],[70,23],[80,22]],[[48,18],[69,15],[80,15.8]],[[69,6.2],[80,7.4]]];
+ lines.forEach((p,i)=>{g+='<polyline points="'+p.map(t=>t.join(',')).join(' ')+'" fill="none" stroke="#99896e" stroke-width=".22" stroke-dasharray=".9 .65"/>'+label(84,p.at(-1)[1]+.55,i+10,2.18,'#866e52')});
+ for(let [x,y,t,s] of [[6,5,'N'],[6,9,'▲',3.5],[62,10,'현황고 m',2.2],[38,36,'전망쉼터'],[38,40,'+14.50'],[41,60,'광장'],[41,64,'+10.30'],[11,65,'운동장'],[59.5,72,'놀이터'],[40,90,'입구'],[70,112.8,'남동 배수맨홀'],[9,112.8,'기존 수로'],[76,91,'기존'],[76,94,'수로']])g+=label(x,y,t,s);
+ for(let [x,y,t] of [[8,45,'↘'],[23,43,'↓'],[67,45,'↘'],[61,51,'↓'],[54,79,'←'],[65,79,'→'],[11,83,'→'],[26,83,'←'],[38,67,'↙'],[44,67,'↘']])g+=label(x,y,t,3.6,'#37728e');
+ g+=waterNetwork(true);
+ for(let [id,x,y]of [['A',18.5,52],['B',18.5,98],['T',30,46],['F',29.5,55],['Q',30,69],['P',52.3,69],['L',53,90],['H',56,53],['E',72,61],['J',66,90],['M',75,104]])g+=label(x,y,drains[id][2].toFixed(2),2.25,'#423480');
+ return g+'</svg>'
+}
+function routeTable(i){
+ const code=flowRoutes[i][1];
+ let html='<table><thead><tr><th>구간</th><th>관저고(m)</th><th>낙차</th><th>구배</th></tr></thead><tbody>';
+ for(let j=1;j<code.length;j++){
+  const a=drains[code[j-1]],b=drains[code[j]],drop=a[2]-b[2],len=Math.hypot(b[0]-a[0],b[1]-a[1]);
+  html+='<tr><td>'+a[3]+' → '+b[3]+'</td><td>'+a[2].toFixed(2)+' → '+b[2].toFixed(2)+'</td><td>'+Math.round(drop*100)+'㎝</td><td>'+(drop/len*100).toFixed(2)+'%</td></tr>'
+ }
+ return html+'</tbody></table>'
+}
+function pickWater(i){
+ const code=i<0?'':flowRoutes[i][1];
+ Ie('#water [data-flow]').forEach(g=>g.style.opacity=!code||code.includes(g.dataset.flow)?1:.13);
+ Ie('#water [data-route]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.route===i));
+ R('#waterStats').innerHTML=i<0?'<strong>높은 곳에서 남동쪽 배수맨홀까지</strong><p>운동장 지중수는 빗살 모양 맹암거에 모아 남쪽 집수정으로 보내요. 놀이터 표면수는 양쪽 배수로로 나눠요. 남측 수로는 동쪽으로, 동측 수로는 남쪽으로 흘러 맨홀에서 만나요.</p>':'<strong>'+flowRoutes[i][0]+' · 가정한 관 바닥 높이</strong>'+routeTable(i);
+}
+function openWater(){
+ Pe(2);Zo.hidden=true;R('#water').hidden=false;R('#go').hidden=true;
+ Ie('nav button').forEach(b=>{let on=b.id==='waterTab';b.classList.toggle('active',on);b.setAttribute('aria-pressed',on)});
+ R('#water').scrollTop=0;
+}
+function initWater(){
+ const pane=document.createElement('section');pane.hidden=true;pane.id='water';
+ pane.innerHTML='<div class="waterBody"><div><div class="waterHead"><h2>배수 계획도</h2><button id="waterPrint">도면 인쇄</button></div><div class="waterLegend">'+['맹암거','우수 배수로','우수관','기존 수로'].map((v,i)=>'<span style="color:'+drainColors[i]+'">'+v+'</span>').join('')+'</div><div class="waterMap">'+drainMap()+'</div></div><div class="waterInfo"><h3>배수 경로 선택</h3><div class="routeBtns">'+['전체',...flowRoutes.map(v=>v[0])].map((v,j)=>'<button data-route="'+(j-1)+'">'+v+'</button>').join('')+'</div><div id="waterStats"></div><p class="waterNote">+ 표시는 계획 지반고, 갈색 점선은 현황 등고선의 개략 위치예요. 보라색 숫자는 학습용으로 가정한 관저고(m)예요. 화살표는 흐르는 방향을 나타내요.</p><p>표의 구배는 관저고 차를 평면 거리로 나눈 값이에요. 원도에 기존 수로와 맨홀 바닥 높이가 없어 실제 자연유하 여부는 미확정이에요. 접속 전 현장 높이와 수위, 통수능을 확인해야 해요.</p></div></div>';
+ R('#ui').append(pane);R('#waterTab').onclick=openWater;
+ Ie('#water [data-route]').forEach(b=>b.onclick=()=>pickWater(+b.dataset.route));
+ R('#waterPrint').onclick=()=>{pickWater(-1);window.print()};pickWater(-1)
+}
+
 function showPlans(){
  const titles=['설계개념도','시설물배치도','배식설계도'];
  function draw(mode){
@@ -4040,10 +4157,7 @@ function showPlans(){
   out+=rect(46.3,65,.7,.7,'#067dc4');
   for(let [x,y,v]of [[53.5,71,'①'],[53.5,82,'②'],[67.7,82,'③'],[69.5,71,'④'],[64,71,'⑤'],[62.7,82,'⑥']])out+=txt(x,y+.8,v,2.4);
   if(mode===1){
-   for(let [x,y]of [[18.5,94],[48,87],[71,87]]){
-    out+=line([[x,y===94?54:y===87&&x===48?70:66],[x,y]],'#27799c',.26)+rect(x-.36,y-.36,.72,.72,'#145378')+line([[x,y],[x,104.6],[79.6,104.6]],'#27799c',.18,'stroke-dasharray=".6 .45"')+txt(x,y+4,'↓',2,'#27799c')
-   }
-   out+=rect(79.2,104.2,.8,.8,'#153f56')+txt(74,108,'동남 배수맨홀')+txt(57,103.9,'→',2,'#27799c')+txt(15,51.6,'정지 사면 1:1')+txt(40,65,'+10.3')+txt(40,40,'+14.5');
+   out+=waterNetwork()+txt(78,109.6,'기존 배수맨홀')+txt(15,51.6,'정지 사면 1:1')+txt(40,65,'+10.3')+txt(40,40,'+14.5');
   }else{
    for(let [x,y,id]of [...trees,...shrubs]){
     let shrub=id>=10,ever=id<3||id===10;
@@ -4055,11 +4169,11 @@ function showPlans(){
  }
  if(mode===1)existing();
  for(let [x,y,v]of [[40,62,'중앙광장'],[38,38,'전망쉼터'],[19,60,'운동공간'],[59,77,'놀이공간'],[40,92,'주동선 9m'],[60,62.5,'부동선 4m'],[57,22,'산책로 2m'],[49,49.3,'램프'],[40,49,'계단']])out+=txt(x,y,v,1.3);
- out+=txt(11,8,'N',2.8)+txt(11,12,'▲',3)+line([[11,11],[11,19]],'#163c37',.3)+line([[0,108],[80,108]])+txt(40,108.5,'80 m')+txt(-4,76,'60 m')+txt(85,55,'105 m');
+ out+=txt(11,8,'N',2.8)+txt(11,12,'▲',3)+line([[11,11],[11,19]],'#163c37',.3)+line([[0,111],[80,111]])+txt(40,111.5,'80 m')+txt(-4,76,'60 m')+txt(85,55,'105 m');
  for(let j=0;j<3;j++)out+=rect(2+j*5,25,5,1,j%2?'white':'#25483e');
  out+=txt(2,24,'0')+txt(17,24,'15 m')+'</g>';
  out+=rect(103,6,68,114,'#f6f8ef')+txt(107,13,'2007년 2회  ·  조경기사 실기',1.9,'#408265','start')+txt(107,20,(mode+1)+'. '+titles[mode],3.5,'#183f37','start');
- let rows=mode===0?['공간과 동선','남쪽 주출입구 → 중앙광장 → 전망쉼터','동쪽 부출입구 → 광장 → 운동장·놀이터','점선 산책로는 전망쉼터와 동쪽 길을 연결','광장 동남쪽 음수대 옆으로 놀이터 진입','식재 개념','경관  ·  전망쉼터 뒤쪽에 계절감 있는 수목','녹음  ·  놀이공간과 휴식공간의 그늘','요점  ·  중앙광장 모서리의 수목 4주','유도  ·  주출입구 가로수 열식','차폐  ·  도로변 폭 3m 상록수 완충녹지','군식  ·  경사면에 관목을 모아 식재','지형과 전망','주출입구와 광장, 계단을 남북 축에 배치','광장 +10.3m / 전망쉼터 +14.5m','계단과 램프를 나란히 배치해 4.2m 상승']:mode===1?['시설 수량표                         규격 · 수량','퍼걸러                  3 × 5m       2개소','벤치                     1.8 × 0.4m   '+Fo.length+'개소','수목보호대            1 × 1m       4개소','음수대                  청색 사각형    1개소','다목적 운동공간     28 × 40m     1개소','테니스 코트           24 × 11m     2면','① 미끄럼틀 2열       ② 시소 3연식','③ 정글짐                ④ 철봉 4단','⑤ 그네 2연식          ⑥ 회전무대   각 1식','계단  15cm × 28단 / 디딤면 30cm','램프  10m × 4구간 / 경사 10.5%','중앙광장 폭 15m / 고저 차 4.2m','배수와 지형','청색 실선  배수로 / 점선  매설관 계획','집수정 3개소 → 동남쪽 배수맨홀','회색 점선  현황 등고선 추정치 (1m 간격)','운동장 북측 정지 사면 1:1']:['수목 수량표                   수종 · 수량',...species.map((v,i)=>(i+1)+'   '+v+'   ·   '+(i<3||i===10?'상록':'낙엽')+(i<10?'교목':'관목')+'     '+[...trees,...shrubs].filter(p=>p[2]===i).length+'주'),'교목 140주 / 관목 300주 / 총 14수종','상록 132주  :  낙엽 308주  =  3 : 7','진녹색 상록 / 연녹색 낙엽 / 관목 10주씩'];
+ let rows=mode===0?['공간과 동선','남쪽 주출입구 → 중앙광장 → 전망쉼터','동쪽 부출입구 → 광장 → 운동장·놀이터','점선 산책로는 전망쉼터와 동쪽 길을 연결','광장 동남쪽 음수대 옆으로 놀이터 진입','식재 개념','경관  ·  전망쉼터 뒤쪽에 계절감 있는 수목','녹음  ·  놀이공간과 휴식공간의 그늘','요점  ·  중앙광장 모서리의 수목 4주','유도  ·  주출입구 가로수 열식','차폐  ·  도로변 폭 3m 상록수 완충녹지','군식  ·  경사면에 관목을 모아 식재','지형과 전망','주출입구와 광장, 계단을 남북 축에 배치','광장 +10.3m / 전망쉼터 +14.5m','계단과 램프를 나란히 배치해 4.2m 상승']:mode===1?['시설 수량표                         규격 · 수량','퍼걸러                  3 × 5m       2개소','벤치                     1.8 × 0.4m   '+Fo.length+'개소','수목보호대            1 × 1m       4개소','음수대                  청색 사각형    1개소','다목적 운동공간     28 × 40m     1개소','테니스 코트           24 × 11m     2면','① 미끄럼틀 2열       ② 시소 3연식','③ 정글짐                ④ 철봉 4단','⑤ 그네 2연식          ⑥ 회전무대   각 1식','계단  15cm × 28단 / 디딤면 30cm','램프  10m × 4구간 / 경사 10.5%','중앙광장 폭 15m / 고저 차 4.2m','배수와 지형','갈색 맹암거 · 청색 배수로 · 보라 우수관','녹색 기존 수로 → 남동쪽 배수맨홀','회색 점선  현황 등고선 추정치 (1m 간격)','운동장 북측 정지 사면 1:1']:['수목 수량표                   수종 · 수량',...species.map((v,i)=>(i+1)+'   '+v+'   ·   '+(i<3||i===10?'상록':'낙엽')+(i<10?'교목':'관목')+'     '+[...trees,...shrubs].filter(p=>p[2]===i).length+'주'),'교목 140주 / 관목 300주 / 총 14수종','상록 132주  :  낙엽 308주  =  3 : 7','진녹색 상록 / 연녹색 낙엽 / 관목 10주씩'];
  rows.forEach((r,i)=>{let y=27+i*4.62;out+=txt(107,y,r,1.76,'#21443e','start')+line([[107,y+1.4],[167,y+1.4]],'#c8d6ca',.1)});
  return out+txt(107,113,'S = 1/300  ·  A2 가로 100% 출력 기준',1.67,'#173f35','start')+txt(107,117,'학습용 재구성  ·  지형·수종·세부 위치는 추정',1.54,'#576f62','start')+'</svg>'
  }
@@ -4068,6 +4182,6 @@ function showPlans(){
  btns.forEach((btn,j)=>btn.onclick=()=>{if(j===3)return window.print();btns.forEach(b=>b.classList.toggle('active',b===btn));Ie('.sheet').forEach((el,k)=>el.toggleAttribute('hidden',j!==k));R('.drawScroll').scrollTo(0,0)})
 }
 
-function sl(){fs(),Mn=Ie("#markers button"),vi(R("#mini canvas"),!0),vi(R("#paper canvas")),At.forEach((s,t)=>{let e=Mn[t].cloneNode(!0);R("#paper").append(e),ys(e,s[5],s[6])}),Pe(0),vs(),R("#loading").remove(),requestAnimationFrame(Is)}R("#plans").onclick=showPlans;sl();})();
+function sl(){initWater();fs(),Mn=Ie("#markers button"),vi(R("#mini canvas"),!0),vi(R("#paper canvas")),At.forEach((s,t)=>{let e=Mn[t].cloneNode(!0);R("#paper").append(e),ys(e,s[5],s[6])}),Pe(0),vs(),R("#loading").remove(),requestAnimationFrame(Is)}R("#plans").onclick=showPlans;sl();if(location.hash==="#drain")openWater();})();
 
 </script></body></html>
