@@ -33,9 +33,9 @@ nav,#controls{display:flex;align-items:center;left:50%;transform:translateX(-50%
 #hop:active{transform:translateY(-3px)}
 @media(max-width:715px),(max-height:600px){#hop{height:42px;font-size:14px}}
 @media(max-height:520px){#right{display:grid;grid-template-columns:auto auto;gap:6px;align-items:center;justify-items:end}#right #hop{grid-area:1/2}#right #home{grid-area:2/1}#right #pov{grid-area:3/1}#right #pace{grid-area:2/2}#right #go{grid-area:3/2}}
-#bearName{z-index:2;transform:translate(-50%,-100%);font-size:clamp(21px,2vw,29px);font-weight:950;line-height:1.23;letter-spacing:.03em;white-space:nowrap;background:#682f1d;color:#fff5d3;border:3px solid #ffdd83;box-shadow:0 3px 9px #32160860;border-radius:18px;padding:5px 14px;pointer-events:none}
-#bearName:after{content:"";position:absolute;top:100%;left:50%;transform:translateX(-50%);border:7px solid transparent;border-top-color:#ffdd83}
-</style></head><body><canvas id="view" tabindex="0" aria-label="야영장 3D 산책 화면"></canvas><div id="ui"></div><div id="loading">숲길을 준비하고 있어요</div><!--
+#gomulName,#bearName{z-index:2;transform:translate(-50%,-100%);font-size:clamp(21px,2vw,29px);font-weight:950;line-height:1.23;letter-spacing:.03em;white-space:nowrap;background:#682f1d;color:#fff5d3;border:3px solid #ffdd83;box-shadow:0 3px 9px #32160860;border-radius:18px;padding:5px 14px;pointer-events:none}
+#gomulName{background:#144c3b;color:#fffbd6;border-color:#d0f78a}#gomulName:after,#bearName:after{content:"";position:absolute;top:100%;left:50%;transform:translateX(-50%);border:7px solid transparent;border-top-color:#ffdd83}
+#gomulName:after{border-top-color:#d0f78a}</style></head><body><canvas id="view" tabindex="0" aria-label="야영장 3D 산책 화면"></canvas><div id="ui"></div><div id="loading">숲길을 준비하고 있어요</div><!--
 The MIT License
 
 Copyright © 2010-2025 three.js authors
@@ -3636,7 +3636,7 @@ var pn=[12.8,44,Math.PI/2],At=[["야영장","tent",117.3,43.5,-.045,111,32,3.4,"
  <div class="brand glass">${qo}<div><h1>숲길 야영장</h1><div>조경기사 실기 · 2023년 4회</div></div></div>
  <nav class="glass" aria-label="시점 선택">${Yo.map((s,t)=>'<button data-mode="'+t+'">'+it(["walk","aerial","plan"][t])+s+"</button>").join("")}</nav>
  <div id="top">${Kt("pins","pin","장소 이름 숨기기")}${Kt("help","help","조작 방법")}${Kt("full","full","전체 화면")}</div>
- <div hidden id="bearName">스카겐</div><div id="markers">${At.map(([s,t],e)=>'<button class="marker" data-info="'+e+'" style="--c:'+xi[e]+'">'+it(t,18)+s+"</button>").join("")}</div>
+ <div hidden id="gomulName">고물</div><div hidden id="bearName">스카겐</div><div id="markers">${At.map(([s,t],e)=>'<button class="marker" data-info="'+e+'" style="--c:'+xi[e]+'">'+it(t,18)+s+"</button>").join("")}</div>
  <button id="mini" title="평면도 열기"><div id="smallMap"><canvas width="528" height="344"></canvas><b>N</b><i></i></div><div class="where">${it("pin",17)}<span>야영장</span>${it("expand",16)}</div></button>
  <div id="controls" class="glass"></div>
  <div id="stick"><i></i></div>
@@ -3647,18 +3647,16 @@ var pn=[12.8,44,Math.PI/2],At=[["야영장","tent",117.3,43.5,-.045,111,32,3.4,"
 bd.visible=Math.hypot(bx,bz)>1.14&&(H===1||front>0&&front<62&&Math.abs(bx*Math.cos(U.yaw)+bz*Math.sin(U.yaw))<front*t/e*.75+3);
 if(bd.visible)poseBear();
 else for(const {obj} of bd.parts)obj.x=1e5;
-ns(ct,Math.round(t*n),Math.round(e*n));let r=ct.getContext("2d");!H&&!ut&&U.y>1.48&&ds(r,G,i,k,Mi,We,Si,Ct),st=!1,Ms(),bearLabel()}var Wt=!0,gs,Mn;var _s=-1;var bi=null,Re=0,Ie=s=>Array.from(document.querySelectorAll(s));ps();var Zo=R("#map"),Jo=R("#content"),he=R("#panel"),Ei=R("#shade"),Qt=s=>{let t=R("#toast");t.innerText=s,t.hidden=!1,clearTimeout(gs),gs=setTimeout(()=>t.hidden=!0,1900)};function ys(s,t,e){s.style.left=t/132*100+"%",s.style.top=e/86*100+"%"}function $o(){let s=0,t=1/0;for(let e=0;e<At.length;e++){let[,,,n,,i,r]=At[e],a=(G-i)**2+(k-r)**2;a<t&&(s=e,t=a)}G>73&&k>36&&k<51&&G>106&&(s=0),G>78&&G<106&&k>31&&k<58&&(s=1),G<66&&k>48&&(s=onSpan(G,k,.5)||G<25&&k>63?7:2),G<66&&k<=40&&(s=4),(G>106||G>77&&(k<18||k>69))&&(s=0),G<21&&k>=40&&k<=48?s=8:G<66&&k>40&&k<=48&&(s=3),s!==_s&&(R(".where span").textContent=At[s][0],_s=s)}function Ms(){$o();for(let n of Ie("#smallMap i,#paper i"))ys(n,G,k),n.style.transform="rotate("+Ct+"rad)";if(H===2)return;let s=[],t=[[111.4,3.17,35.2],[92,2.5,44],[44,1.3,65],[51.5,4.6,49],[44,5,19],[69.4,3.7,28],[99,4.5,27],[22,1.8,69],[13,3.25,44]],e=[];for(let n=0;n<At.length;n++){let i=Mn[n];if(i.hidden=!0,!Wt)continue;let[r,a,o]=ke(...t[n]),l=r/ct.width*innerWidth,c=a/ct.height*innerHeight-25;!H&&G<17&&Math.abs(k-44)<4.3&&Math.sin(Ct)>.75&&(n===5||n===3)||!H&&n===8&&o<10||o<2.6||!H&&o>65||l<72||l>innerWidth-72||c<(innerWidth<715?170:139)||c>innerHeight-100||e.push([l,c,o,n])}e.sort((n,i)=>n[2]-i[2]);for(let[n,i,r,a]of e){if(s.some(l=>Math.abs(n-l[0])<132&&Math.abs(i-l[1])<75)||s.length>=(H?7:3))continue;let o=Mn[a];o.hidden=!1,o.style.left=n+"px",o.style.top=i+"px",s.push([n,i])}}let hopTime=0,hopY=0;
+poseGomul();ns(ct,Math.round(t*n),Math.round(e*n));let r=ct.getContext("2d");!H&&!ut&&U.y>1.48&&ds(r,G,i,k,Mi,We,Si,Ct),st=!1,Ms(),bearLabel(),gomulLabel()}var Wt=!0,gs,Mn;var _s=-1;var bi=null,Re=0,Ie=s=>Array.from(document.querySelectorAll(s));ps();var Zo=R("#map"),Jo=R("#content"),he=R("#panel"),Ei=R("#shade"),Qt=s=>{let t=R("#toast");t.innerText=s,t.hidden=!1,clearTimeout(gs),gs=setTimeout(()=>t.hidden=!0,1900)};function ys(s,t,e){s.style.left=t/132*100+"%",s.style.top=e/86*100+"%"}function $o(){let s=0,t=1/0;for(let e=0;e<At.length;e++){let[,,,n,,i,r]=At[e],a=(G-i)**2+(k-r)**2;a<t&&(s=e,t=a)}G>73&&k>36&&k<51&&G>106&&(s=0),G>78&&G<106&&k>31&&k<58&&(s=1),G<66&&k>48&&(s=onSpan(G,k,.5)||G<25&&k>63?7:2),G<66&&k<=40&&(s=4),(G>106||G>77&&(k<18||k>69))&&(s=0),G<21&&k>=40&&k<=48?s=8:G<66&&k>40&&k<=48&&(s=3),s!==_s&&(R(".where span").textContent=At[s][0],_s=s)}function Ms(){$o();for(let n of Ie("#smallMap i,#paper i"))ys(n,G,k),n.style.transform="rotate("+Ct+"rad)";if(H===2)return;let s=[],t=[[111.4,3.17,35.2],[92,2.5,44],[44,1.3,65],[51.5,4.6,49],[44,5,19],[69.4,3.7,28],[99,4.5,27],[22,1.8,69],[13,3.25,44]],e=[];for(let n=0;n<At.length;n++){let i=Mn[n];if(i.hidden=!0,!Wt)continue;let[r,a,o]=ke(...t[n]),l=r/ct.width*innerWidth,c=a/ct.height*innerHeight-25;!H&&G<17&&Math.abs(k-44)<4.3&&Math.sin(Ct)>.75&&(n===5||n===3)||!H&&n===8&&o<10||o<2.6||!H&&o>65||l<72||l>innerWidth-72||c<(innerWidth<715?170:139)||c>innerHeight-100||e.push([l,c,o,n])}e.sort((n,i)=>n[2]-i[2]);for(let[n,i,r,a]of e){if(s.some(l=>Math.abs(n-l[0])<132&&Math.abs(i-l[1])<75)||s.length>=(H?7:3))continue;let o=Mn[a];o.hidden=!1,o.style.left=n+"px",o.style.top=i+"px",s.push([n,i])}}let hopTime=0,hopY=0;
 function jumpNow(){
  if(H||!he.hidden||hopTime)return;
  hopTime=.72;st=true;
 }
 function land(){hopTime=hopY=0;st=true}
-function Pe(s){land();R("#bearName").hidden=true;R("#hop").hidden=!!s;if(H=s,bn(),document.body.dataset.mode=s,Zo.hidden=s!==2,Ie("nav [data-mode]").forEach((t,e)=>{t.classList.toggle("active",s==e),t.setAttribute("aria-pressed",s==e)}),R("#pace").hidden=!!s,R("#pov").hidden=!!s,R("#home").hidden=s===2,R("#mini").hidden=s===2,R("#aerialAct").hidden=s!==1,R("#markers").hidden=s===2||!Wt,R("#controls").hidden=s===2,R("#controls").innerHTML=s===0?ms:it("mouse",18)+" 드래그로 회전 <em></em> 휠로 확대·축소 <em></em> 지면을 눌러 산책",s===2)for(let t of Ie("#paper .marker"))t.hidden=!Wt;st=!0}function bn(){le={},Ce=[0,0],We=0,bi=null,R("#stick i").style.transform="none",Si=0,lt=null,st=!0}function Ti(s,t,e=0){G=s,k=t,Ct=e,ce=.205,yn=5.26,Pe(0),qe()}function Ko(s){let[t,,e,n,i]=At[s];Ti(e,n,i),Qt(t+" 도착")}function Ss(s){if(!s||s[0]<0||s[0]>132||s[1]<0||s[1]>86)return Qt("야영장 안쪽을 선택해 줘");for(let t=0;t<6;t+=.45)for(let e=0;e<6.28;e+=.45){let n=s[0]+t*Math.sin(e),i=s[1]+t*Math.cos(e);if(!He(n,i)){Ti(n,i,t?Math.atan2(s[0]-n,i-s[1]):0),Qt(t?"가까운 빈자리로 이동했어":"산책 위치를 옮겼어");return}}Qt("물가나 건물이 아닌 곳을 선택해 줘")}var bs;function Ai(s){land();he.hidden&&(bs=document.activeElement),bn(),he.hidden=Ei.hidden=!1,Jo.innerHTML=s,he.scrollTop=0,R("#close").focus()}function qe(){he.hidden||(he.hidden=Ei.hidden=!0,bs?.focus({preventScroll:!0}))}function jo(s){let[t,e,n,i,r,a,o,l,c,h,u]=At[s];Ai("<h2>"+t+'</h2><div class="fact">'+it(e)+" "+c+'</div><div class="fact">'+it("plan")+" "+h+"</div><p>"+u+'</p><button class="wide" data-jump="'+s+'">'+it("walk")+"여기서 산책하기</button>")}function Es(){oe=!oe;let s=R("#pace"),t=oe?"빠른 걷기":"보통 걷기";s.setAttribute("aria-pressed",String(oe)),s.title=oe?"보통 걷기로 전환 (F)":"빠른 걷기로 전환 (F)",s.querySelector("span").textContent=t,Qt(t),ct.focus({preventScroll:!0})}function Qo(){Ai('<h2>빠른 이동</h2><div class="dest">'+At.map(([s,t],e)=>'<button data-jump="'+e+'" style="--c:'+xi[e]+'">'+it(t,22)+s+"</button>").join("")+"</div>")}function Ts(){Ai('<h2>산책 가이드</h2><p><b>스카겐</b>　키가 9척(약 2.73m)인 곰돌이야. 주출입구와 진입광장 사이를 산책해. 길을 막지 않으니 편하게 지나가도 돼.</p><p><b>이동</b>　W A S D 또는 방향키를 눌러 걸어. 처음에는 빠른 걷기로 시작해. 오른쪽 속도 버튼이나 F키로 보통 걷기와 빠른 걷기를 바꿀 수 있어. Shift를 누른 채 움직이면 달릴 수 있어. 점프는 스페이스바나 오른쪽 점프 버튼을 눌러. 걸으면서도 뛸 수 있어. 휴대폰에선 왼쪽 조이스틱을 밀어 줘.</p><p><b>시점</b>　빈 화면을 드래그해 주위를 둘러보고, 휠이나 두 손가락으로 거리를 조절해. 눈 모양을 누르면 1인칭과 3인칭이 전환돼.</p><p><b>조감도 · 평면도</b>　원하는 곳을 누르면 그 위치로 이동해. 장소 이름을 누르면 시험 규격과 배치 설명이 나와.</p><p><b>단축키</b>　V 시점 전환 · M 지도 · R 처음 위치 · Esc 닫기</p><small>2023년 4회 조경기사 실기 야영장 도면과 요구사항을 토대로 만든 학습용 모형이야. 손도면에서 읽기 어려운 간격과 수목 위치는 추정했고, 텐트와 가구, 주변 숲은 산책용으로 더했어.</small><button id="okay" class="wide">확인</button>')}function As(){H===1?(fe=66,de=43,Rt=-.22,jt=.89,ue=118,st=!0):(ut=!1,ws(),Ti(...pn))}function ws(){R("#pov").innerHTML=it(ut?"person":"eye"),R("#pov").title=ut?"3인칭 시점":"1인칭 시점",R("#pov").setAttribute("aria-label",R("#pov").title)}function Cs(){ut=!ut,ce=ut?.271:.205,ws(),Qt(ut?"1인칭 시점":"3인칭 시점"),st=!0}function Sn(s){if(H===1)ue=z(ue*s,18,195);else if(ut){Qt("3인칭에서 카메라 거리를 조절할 수 있어");return}else yn=z(yn*s,2.75,10);st=!0}function tl(){Wt=!Wt,R("#markers").hidden=!Wt||H===2,R("#pins").classList.toggle("off",!Wt),R("#pins").title=Wt?"장소 이름 숨기기":"장소 이름 표시",R("#pins").setAttribute("aria-label",R("#pins").title),Ie("#paper .marker").forEach(s=>s.hidden=!Wt),st=!0}var yi=!1;function el(){yi=!!document.fullscreenElement,R("#full").innerHTML=it(yi?"small":"full"),R("#full").title=yi?"전체 화면 종료":"전체 화면",R("#full").setAttribute("aria-label",R("#full").title),st=!0}async function nl(){try{document.fullscreenElement?await document.exitFullscreen():await document.documentElement.requestFullscreen()}catch{Qt("이 브라우저에서는 전체 화면을 지원하지 않아")}}document.addEventListener("fullscreenchange",el);R("#hop").addEventListener("pointerdown",e=>{if(e.button===0){e.preventDefault();jumpNow()}});
+function Pe(s){land();R("#gomulName").hidden=R("#bearName").hidden=true;R("#hop").hidden=!!s;if(H=s,bn(),document.body.dataset.mode=s,Zo.hidden=s!==2,Ie("nav [data-mode]").forEach((t,e)=>{t.classList.toggle("active",s==e),t.setAttribute("aria-pressed",s==e)}),R("#pace").hidden=!!s,R("#pov").hidden=!!s,R("#home").hidden=s===2,R("#mini").hidden=s===2,R("#aerialAct").hidden=s!==1,R("#markers").hidden=s===2||!Wt,R("#controls").hidden=s===2,R("#controls").innerHTML=s===0?ms:it("mouse",18)+" 드래그로 회전 <em></em> 휠로 확대·축소 <em></em> 지면을 눌러 산책",s===2)for(let t of Ie("#paper .marker"))t.hidden=!Wt;st=!0}function bn(){le={},Ce=[0,0],We=0,bi=null,R("#stick i").style.transform="none",Si=0,lt=null,st=!0}function Ti(s,t,e=0){G=s,k=t,Ct=e,ce=.205,yn=5.26,Pe(0),qe()}function Ko(s){let[t,,e,n,i]=At[s];Ti(e,n,i),Qt(t+" 도착")}function Ss(s){if(!s||s[0]<0||s[0]>132||s[1]<0||s[1]>86)return Qt("야영장 안쪽을 선택해 줘");for(let t=0;t<6;t+=.45)for(let e=0;e<6.28;e+=.45){let n=s[0]+t*Math.sin(e),i=s[1]+t*Math.cos(e);if(!He(n,i)){Ti(n,i,t?Math.atan2(s[0]-n,i-s[1]):0),Qt(t?"가까운 빈자리로 이동했어":"산책 위치를 옮겼어");return}}Qt("물가나 건물이 아닌 곳을 선택해 줘")}var bs;function Ai(s){land();he.hidden&&(bs=document.activeElement),bn(),he.hidden=Ei.hidden=!1,Jo.innerHTML=s,he.scrollTop=0,R("#close").focus()}function qe(){he.hidden||(he.hidden=Ei.hidden=!0,bs?.focus({preventScroll:!0}))}function jo(s){let[t,e,n,i,r,a,o,l,c,h,u]=At[s];Ai("<h2>"+t+'</h2><div class="fact">'+it(e)+" "+c+'</div><div class="fact">'+it("plan")+" "+h+"</div><p>"+u+'</p><button class="wide" data-jump="'+s+'">'+it("walk")+"여기서 산책하기</button>")}function Es(){oe=!oe;let s=R("#pace"),t=oe?"빠른 걷기":"보통 걷기";s.setAttribute("aria-pressed",String(oe)),s.title=oe?"보통 걷기로 전환 (F)":"빠른 걷기로 전환 (F)",s.querySelector("span").textContent=t,Qt(t),ct.focus({preventScroll:!0})}function Qo(){Ai('<h2>빠른 이동</h2><div class="dest">'+At.map(([s,t],e)=>'<button data-jump="'+e+'" style="--c:'+xi[e]+'">'+it(t,22)+s+"</button>").join("")+'<button id="findGomul" style="--c:#277455;background:#d7f3a7">'+it("water",22)+'고물 찾기</button></div>')}function Ts(){Ai('<h2>산책 가이드</h2><p><b>고물</b>　계곡 나무다리를 건너 연못 가장자리를 헤엄치는 초록 개구리야. 빠른 이동에서 고물 찾기를 누르면 가까운 산책로로 갈 수 있어.</p><p><b>스카겐</b>　키가 9척(약 2.73m)인 곰돌이야. 주출입구와 진입광장 사이를 산책해. 길을 막지 않으니 편하게 지나가도 돼.</p><p><b>이동</b>　W A S D 또는 방향키를 눌러 걸어. 처음에는 빠른 걷기로 시작해. 오른쪽 속도 버튼이나 F키로 보통 걷기와 빠른 걷기를 바꿀 수 있어. Shift를 누른 채 움직이면 달릴 수 있어. 점프는 스페이스바나 오른쪽 점프 버튼을 눌러. 걸으면서도 뛸 수 있어. 휴대폰에선 왼쪽 조이스틱을 밀어 줘.</p><p><b>시점</b>　빈 화면을 드래그해 주위를 둘러보고, 휠이나 두 손가락으로 거리를 조절해. 눈 모양을 누르면 1인칭과 3인칭이 전환돼.</p><p><b>조감도 · 평면도</b>　원하는 곳을 누르면 그 위치로 이동해. 장소 이름을 누르면 시험 규격과 배치 설명이 나와.</p><p><b>단축키</b>　V 시점 전환 · M 지도 · R 처음 위치 · Esc 닫기</p><small>2023년 4회 조경기사 실기 야영장 도면과 요구사항을 토대로 만든 학습용 모형이야. 손도면에서 읽기 어려운 간격과 수목 위치는 추정했고, 텐트와 가구, 주변 숲은 산책용으로 더했어.</small><button id="okay" class="wide">확인</button>')}function As(){H===1?(fe=66,de=43,Rt=-.22,jt=.89,ue=118,st=!0):(ut=!1,ws(),Ti(...pn))}function ws(){R("#pov").innerHTML=it(ut?"person":"eye"),R("#pov").title=ut?"3인칭 시점":"1인칭 시점",R("#pov").setAttribute("aria-label",R("#pov").title)}function Cs(){ut=!ut,ce=ut?.271:.205,ws(),Qt(ut?"1인칭 시점":"3인칭 시점"),st=!0}function Sn(s){if(H===1)ue=z(ue*s,18,195);else if(ut){Qt("3인칭에서 카메라 거리를 조절할 수 있어");return}else yn=z(yn*s,2.75,10);st=!0}function tl(){Wt=!Wt,R("#markers").hidden=!Wt||H===2,R("#pins").classList.toggle("off",!Wt),R("#pins").title=Wt?"장소 이름 숨기기":"장소 이름 표시",R("#pins").setAttribute("aria-label",R("#pins").title),Ie("#paper .marker").forEach(s=>s.hidden=!Wt),st=!0}var yi=!1;function el(){yi=!!document.fullscreenElement,R("#full").innerHTML=it(yi?"small":"full"),R("#full").title=yi?"전체 화면 종료":"전체 화면",R("#full").setAttribute("aria-label",R("#full").title),st=!0}async function nl(){try{document.fullscreenElement?await document.exitFullscreen():await document.documentElement.requestFullscreen()}catch{Qt("이 브라우저에서는 전체 화면을 지원하지 않아")}}document.addEventListener("fullscreenchange",el);R("#hop").addEventListener("pointerdown",e=>{if(e.button===0){e.preventDefault();jumpNow()}});
 R("#hop").addEventListener("click",e=>{if(e.detail===0)jumpNow()});
-var il={pace:Es,help:Ts,go:Qo,home:As,pov:Cs,pins:tl,full:nl,mini:()=>Pe(2),zin:()=>Sn(.84),zout:()=>Sn(1.19),close:qe,okay:qe};document.addEventListener("click",s=>{let t=s.target.closest("button");if(s.target===Ei)return qe();if(t)if(t.dataset.mode!=null){let e=+t.dataset.mode;e===1&&H!==1&&(fe=66,de=43,ue=118,jt=.89,Rt=-.22),Pe(e)}else t.dataset.info!=null?jo(+t.dataset.info):t.dataset.jump!=null?Ko(+t.dataset.jump):il[t.id]?.()});R("#paper canvas").onclick=s=>{let t=s.currentTarget.getBoundingClientRect();Ss([(s.clientX-t.left)/t.width*132,(s.clientY-t.top)/t.height*86])};var lt=null,Le={},Xe=0;function wi(){let s=Object.values(Le);return s.length>=2?Math.hypot(s[0][0]-s[1][0],s[0][1]-s[1][1]):0}ct.onpointerdown=s=>{ct.focus({preventScroll:!0}),ct.setPointerCapture(s.pointerId),Le[s.pointerId]=[s.clientX,s.clientY],Xe=wi(),lt={x:s.clientX,y:s.clientY,turn:0,id:s.pointerId,pan:s.button===2||s.shiftKey}};ct.onpointermove=s=>{if(!lt||!Le[s.pointerId])return;Le[s.pointerId]=[s.clientX,s.clientY];let t=wi();if(Xe&&t){Sn(Xe/t),Xe=t,lt.turn=20;return}if(s.pointerId!==lt.id)return;let e=s.clientX-lt.x,n=s.clientY-lt.y;lt.x=s.clientX,lt.y=s.clientY,lt.turn+=Math.abs(e)+Math.abs(n),H?lt.pan?(fe=z(fe-(e*Math.cos(Rt)+n*Math.sin(Rt))*ue/innerHeight,0,132),de=z(de-(e*Math.sin(Rt)-n*Math.cos(Rt))*ue/innerHeight,0,86)):(Rt-=e*.006,jt=z(jt-n*.004,.3,1.49)):(Ct-=e*.005,ce=z(ce-n*.0035,ut?-.65:-.12,ut?1.22:.95)),st=!0,Re=performance.now()+145};ct.oncontextmenu=s=>s.preventDefault();ct.onpointerup=ct.onpointercancel=s=>{delete Le[s.pointerId],Xe=wi(),lt&&s.pointerId===lt.id&&(s.type==="pointerup"&&H===1&&lt.turn<5&&Ss(ts(s.clientX*ct.width/innerWidth,s.clientY*ct.height/innerHeight)),lt=null,st=!0,Re=0)};ct.onwheel=s=>{s.preventDefault(),Sn(Math.exp(z(s.deltaY,-125,125)*.0016)),Re=performance.now()+148};var pe=R("#stick");function Rs(s){if(s.pointerId!==bi)return;let t=pe.getBoundingClientRect(),e=(s.clientX-t.x)/t.width*2-1,n=(s.clientY-t.y)/t.height*2-1,i=Math.max(.64,Math.hypot(e,n));Ce=[e/i,-n/i],pe.firstChild.style.transform="translate("+Ce[0]*35+"px,"+-Ce[1]*35+"px)"}pe.onpointerdown=s=>{pe.setPointerCapture(bi=s.pointerId),Rs(s)};pe.onpointermove=Rs;pe.onpointerup=pe.onpointercancel=()=>{bn()};addEventListener("blur",()=>{bn(),Le={}});addEventListener("resize",()=>{st=!0});addEventListener("keydown",s=>{if(s.code==="Escape"){he.hidden?H&&Pe(0):qe();return}if(!he.hidden){if(s.key==="Tab"){let t=Ie("#panel button");s.shiftKey&&document.activeElement===t[0]?(s.preventDefault(),t.at(-1).focus()):!s.shiftKey&&document.activeElement===t.at(-1)&&(s.preventDefault(),t[0].focus())}return}if(s.code==="Space"&&!H&&!s.altKey&&!s.ctrlKey&&!s.metaKey){s.preventDefault();if(!s.repeat)jumpNow();return}s.ctrlKey||s.altKey||s.metaKey||(s.code.startsWith("Arrow")&&s.preventDefault(),le[s.code]=!0,s.repeat||(s.code==="KeyM"&&Pe(H===2?0:2),s.code==="KeyV"&&!H&&Cs(),s.code==="KeyR"&&As(),s.code==="KeyF"&&H===0&&Es(),s.code==="KeyH"&&Ts()))});addEventListener("keyup",s=>le[s.code]=!1);var xs=performance.now();// 9척 (30/11 m). The road loop stays inside the 6 m shared path.
+var il={findGomul,pace:Es,help:Ts,go:Qo,home:As,pov:Cs,pins:tl,full:nl,mini:()=>Pe(2),zin:()=>Sn(.84),zout:()=>Sn(1.19),close:qe,okay:qe};document.addEventListener("click",s=>{let t=s.target.closest("button");if(s.target===Ei)return qe();if(t)if(t.dataset.mode!=null){let e=+t.dataset.mode;e===1&&H!==1&&(fe=66,de=43,ue=118,jt=.89,Rt=-.22),Pe(e)}else t.dataset.info!=null?jo(+t.dataset.info):t.dataset.jump!=null?Ko(+t.dataset.jump):il[t.id]?.()});R("#paper canvas").onclick=s=>{let t=s.currentTarget.getBoundingClientRect();Ss([(s.clientX-t.left)/t.width*132,(s.clientY-t.top)/t.height*86])};var lt=null,Le={},Xe=0;function wi(){let s=Object.values(Le);return s.length>=2?Math.hypot(s[0][0]-s[1][0],s[0][1]-s[1][1]):0}ct.onpointerdown=s=>{ct.focus({preventScroll:!0}),ct.setPointerCapture(s.pointerId),Le[s.pointerId]=[s.clientX,s.clientY],Xe=wi(),lt={x:s.clientX,y:s.clientY,turn:0,id:s.pointerId,pan:s.button===2||s.shiftKey}};ct.onpointermove=s=>{if(!lt||!Le[s.pointerId])return;Le[s.pointerId]=[s.clientX,s.clientY];let t=wi();if(Xe&&t){Sn(Xe/t),Xe=t,lt.turn=20;return}if(s.pointerId!==lt.id)return;let e=s.clientX-lt.x,n=s.clientY-lt.y;lt.x=s.clientX,lt.y=s.clientY,lt.turn+=Math.abs(e)+Math.abs(n),H?lt.pan?(fe=z(fe-(e*Math.cos(Rt)+n*Math.sin(Rt))*ue/innerHeight,0,132),de=z(de-(e*Math.sin(Rt)-n*Math.cos(Rt))*ue/innerHeight,0,86)):(Rt-=e*.006,jt=z(jt-n*.004,.3,1.49)):(Ct-=e*.005,ce=z(ce-n*.0035,ut?-.65:-.12,ut?1.22:.95)),st=!0,Re=performance.now()+145};ct.oncontextmenu=s=>s.preventDefault();ct.onpointerup=ct.onpointercancel=s=>{delete Le[s.pointerId],Xe=wi(),lt&&s.pointerId===lt.id&&(s.type==="pointerup"&&H===1&&lt.turn<5&&Ss(ts(s.clientX*ct.width/innerWidth,s.clientY*ct.height/innerHeight)),lt=null,st=!0,Re=0)};ct.onwheel=s=>{s.preventDefault(),Sn(Math.exp(z(s.deltaY,-125,125)*.0016)),Re=performance.now()+148};var pe=R("#stick");function Rs(s){if(s.pointerId!==bi)return;let t=pe.getBoundingClientRect(),e=(s.clientX-t.x)/t.width*2-1,n=(s.clientY-t.y)/t.height*2-1,i=Math.max(.64,Math.hypot(e,n));Ce=[e/i,-n/i],pe.firstChild.style.transform="translate("+Ce[0]*35+"px,"+-Ce[1]*35+"px)"}pe.onpointerdown=s=>{pe.setPointerCapture(bi=s.pointerId),Rs(s)};pe.onpointermove=Rs;pe.onpointerup=pe.onpointercancel=()=>{bn()};addEventListener("blur",()=>{bn(),Le={}});addEventListener("resize",()=>{st=!0});addEventListener("keydown",s=>{if(s.code==="Escape"){he.hidden?H&&Pe(0):qe();return}if(!he.hidden){if(s.key==="Tab"){let t=Ie("#panel button");s.shiftKey&&document.activeElement===t[0]?(s.preventDefault(),t.at(-1).focus()):!s.shiftKey&&document.activeElement===t.at(-1)&&(s.preventDefault(),t[0].focus())}return}if(s.code==="Space"&&!H&&!s.altKey&&!s.ctrlKey&&!s.metaKey){s.preventDefault();if(!s.repeat)jumpNow();return}s.ctrlKey||s.altKey||s.metaKey||(s.code.startsWith("Arrow")&&s.preventDefault(),le[s.code]=!0,s.repeat||(s.code==="KeyM"&&Pe(H===2?0:2),s.code==="KeyV"&&!H&&Cs(),s.code==="KeyR"&&As(),s.code==="KeyF"&&H===0&&Es(),s.code==="KeyH"&&Ts()))});addEventListener("keyup",s=>le[s.code]=!1);var xs=performance.now();// 9척 (30/11 m). The road loop stays inside the 6 m shared path.
 const skagen={x:27,z:45.6,parts:[],distance:0,visible:false,last:0};
-function makeBear(){
- const fur='#bc703b',dark='#472721',cream='#ffe1a7';
  function ball(x,y,z0,rx,ry,rz,color,n=8,m=5){
   const point=(i,j)=>{
    const a=Math.PI*i/m-Math.PI/2,b=2*Math.PI*j/n;
@@ -3667,6 +3665,119 @@ function makeBear(){
   for(let i=0;i<m;i++)for(let j=0;j<n;j++)
    tt(point(i,j),point(i+1,j),point(i+1,j+1),color,point(i,j+1))
  }
+const gomul={parts:[],time:0,last:0,visible:false,wet:0};
+const frogPath=[[27,73,7],[21,64,2],[23.8,63.4,1],[25.35,63.3,0],[28.6,65.8,0],[31.6,67,0],[34.15,72,0],[37.1,74.4,0],[42.4,73.4,0],[46.5,72.7,0],[49,73.8,1],[48,75.55,1],[47,77.1,3],[42,77.9,4],[36,78.95,3],[32,76.2,2],[29,75,2]];
+let frogPeriod=0;
+for(const [i,p] of frogPath.entries()){
+ const next=frogPath[(i+1)%frogPath.length];
+ p[3]=frogPeriod;p[4]=Math.hypot(next[0]-p[0],next[1]-p[1]);
+ frogPeriod+=p[2]?p[2]*1.12:p[4]/1.33;
+}
+function makeGomul(){
+ const f=gomul;
+ function part(kind,side=0){const obj=et(0,0);f.parts.push({kind,obj,side})}
+ const green='#82ce48',olive='#42913e',gold='#ffe5a1',ink='#222c22';
+ part('body');
+ ball(0,.52,-.12,.74,.53,.74,olive,14,10);
+ ball(0,.47,.15,.62,.45,.54,gold,12,8);
+ ball(0,.935,.13,.848,.488,.705,green,16,10);
+ ball(0,.794,.39,.681,.246,.47,'#fff0bc',14,8);
+ for(const d of [-1,1]){
+  ball(.45*d,1.28,.19,.308,.292,.305,green,12,8);
+  ball(.45*d,1.305,.386,.246,.24,.196,'#fffae2',12,8);
+  ball(.43*d,1.32,.53,.142,.17,.087,ink,10,8);
+  ball(.43*d-.049,1.39,.605,.046,.048,.023,'#ffffff');
+  ball(.57*d,.936,.653,.128,.056,.05,'#ff986f');
+  ball(.105*d,1.028,.827,.027,.027,.02,'#31672f');
+  Y([0,.852,.864],[d*.185,.882,.85],.019,ink);
+  Y([d*.185,.882,.85],[d*.303,.934,.803],.019,ink);
+  for(let j=0;j<3;j++)ball(d*(.16+j*.17),1.385-j*.054,-.04,.082,.054,.099,olive);
+  ball(d*.32,.84,-.638,.112,.129,.09,'#88c343');
+  ball(d*.52,.64,-.608,.08,.095,.085,'#96ce45');
+ }
+ for(const d of [-1,1]){
+  part('hind',d);
+  ball(.65*d,.336,-.34,.344,.31,.472,'#64b33c',10,8);
+  ball(.756*d,.129,-.166,.261,.126,.405,olive,10,6);
+  part('front',d);
+  ball(.462*d,.403,.436,.16,.32,.17,green,10,6);
+  for(let j=-1;j<=1;j++)ball(d*.47+j*.119,.111,.638-.045*Math.abs(j),.102,.102,.183,'#a4d654');
+ }
+ part('shadow');ball(0,.013,0,.861,.01,.689,'#a2885d',12,2);
+ for(let j=0;j<3;j++){
+  part('wake',j);
+  for(const d of [-1,1])for(let i=0;i<10;i++){
+   function point(a,r){return [d*r*Math.sin(a),.026,r*Math.cos(a)]}
+   const a=.3+i*.216;
+   tt(point(a,1),point(a+.219,1),point(a+.219,.948),'#d3fff4',point(a,.948),false)
+  }
+ }
+ for(const p of f.parts){p.local=p.obj.p.map(v=>v.slice());p.obj.rad=3.2}
+}
+function frogStep(dt){
+ const f=gomul;
+ f.time=(f.time+dt)%frogPeriod;
+ const i=frogPath.findLastIndex(p=>p[3]<=f.time),[x,y,hops,start,len]=frogPath[i];
+ const next=frogPath[(i+1)%frogPath.length],prev=frogPath[(i+frogPath.length-1)%frogPath.length];
+ const elapsed=f.time-start,beat=elapsed/1.12,u=beat%1,v=z((u-.25)/.75,0,1);
+ const fraction=hops?(Math.floor(beat)+v)/hops:elapsed*1.33/len;
+ const dx=next[0]-x,dz=next[1]-y;
+ f.x=x+dx*fraction;f.z=y+dz*fraction;
+ const a=Math.atan2(x-prev[0],y-prev[1]),b=Math.atan2(dx,dz);
+ f.angle=a+Math.atan2(Math.sin(b-a),Math.cos(b-a))*Math.min(1,elapsed/.26);
+ const water=gt(f.x,f.z,K)&&!onSpan(f.x,f.z);
+ f.wet=z(f.wet+(water?1:-1)*dt*3.3,0,1);
+ f.jump=4*v*(1-v)*(1-f.wet);
+ f.lift=.64*f.jump+f.wet*(-.68+.052*Math.sin(f.time*5));
+ f.squish=1-(1-f.wet)*.115*Math.sin(Math.PI*Math.min(1,u*4));
+}
+function poseGomul(){
+ const f=gomul,c=Math.cos(f.angle),s=Math.sin(f.angle);
+ f.visible=Math.hypot(f.x-U.x,f.z-U.z)>.95&& (H===1||Math.hypot(f.x-G,f.z-k)<43);
+ for(const {kind,obj,side,local} of f.parts){
+  const wake=kind==='wake',shade=kind==='shadow';
+  if(!f.visible||(wake&&f.wet<.65)||(shade&&f.wet>.1)){obj.x=1e5;continue}
+  obj.x=f.x;obj.z=f.z;
+  const phase=(f.time*.95+side/3)%1;
+  const kick=kind==='hind'?f.jump*.58+f.wet*(.26+.25*Math.sin(f.time*7)):0;
+  for(let i=0;i<local.length;i++){
+   let [x,y,d]=local[i],o=obj.p[i];
+   if(wake){x*=.84+phase*.49;d=d*(.7+phase*.49)-phase*1.67}
+   else if(!shade){d-=kick;y=y*f.squish+f.lift-.3*kick;
+    if(kind==='front')d+=.24*f.jump;
+   }
+   o[0]=f.x+x*c+d*s;o[1]=y;o[2]=f.z-x*s+d*c;
+  }
+ }
+}
+function gomulLabel(){
+ const f=gomul,tag=R('#gomulName');tag.hidden=true;
+ if(!f.visible||!Wt||H===2)return;
+ const [x,y,d]=ke(f.x,1.69+f.lift,f.z),left=x/ct.width*innerWidth,top=y/ct.height*innerHeight;
+ if(d<1||d>48||left<0||left>innerWidth||top<42||top>innerHeight)return;
+ const [px,py,pz]=ke(f.x,1.23+f.lift,f.z);
+ if(px>=0&&px<Ht&&py>=0&&py<Ee&&ie[Math.floor(py)*Ht+Math.floor(px)]>1/Math.max(.01,pz-1.12))return;
+ tag.style.left=z(left,47,innerWidth-47)+'px';tag.style.top=top-7+'px';tag.hidden=false;
+ for(const m of Mn)if(!m.hidden&&Math.abs(parseFloat(m.style.left)-left)<115&&Math.abs(parseFloat(m.style.top)-top)<98)m.hidden=true
+}
+function findGomul(){
+ const f=gomul;let best=Infinity,spot;
+ for(const [i,p] of frogPath.entries()){
+  if(!p[2])continue;
+  const n=frogPath[(i+1)%frogPath.length];
+  for(let j=0;j<14;j++){
+   const x=p[0]+(n[0]-p[0])*j/14,y=p[1]+(n[1]-p[1])*j/14;
+   if(He(x,y))continue;
+   const dx=x-f.x,dz=y-f.z,r=Math.hypot(dx,dz);
+   const score=Math.abs(r-4.8)-1.4*(dx*Math.sin(f.angle)+dz*Math.cos(f.angle))/(r+.01);
+   if(score<best){best=score;spot=[x,y,Math.atan2(-dx,dz)-.23]}
+  }
+ }
+ if(spot){ut=false;ws();Ti(...spot);ce=.36;yn=4.1;if(!Wt)tl()}
+}
+
+function makeBear(){
+ const fur='#bc703b',dark='#472721',cream='#ffe1a7';
  function part(type,side=0){
   const obj=et(0,0);
   skagen.parts.push({obj,type,side});
@@ -3745,7 +3856,9 @@ function bearLabel(){
 
 function Is(s){let t=z((s-xs)/1e3,.001,.095);xs=s;
 if(H!==2&&he.hidden&&!document.hidden){
- bearStep(t);
+ bearStep(t);frogStep(t);
+ const fd=Math.hypot(gomul.x-G,gomul.z-k);
+ if(H===0&&fd<44&&s-gomul.last>(fd<16?34:fd<28?61:112)){gomul.last=s;st=true}
  const b=skagen,dist=Math.hypot(b.x-G,b.z-k);
  if(s-b.last>(H===1?130:dist<20?42:dist<42?80:175)&&(H===1||dist<65)){
  b.last=s;st=true;
@@ -3756,6 +3869,6 @@ if(hopTime>0){
  const progress=hopTime/.72;
  hopY=4*1.04*progress*(1-progress);
  st=true;Re=s+125
-}let e=(r,a)=>le["Key"+r]||le["Arrow"+a]?1:0,n=e("D","Right")-e("A","Left")+Ce[0],i=e("W","Up")-e("S","Down")+Ce[1];if((n||i)&&H!==2){let r=le.ShiftLeft||le.ShiftRight,a=t*(r?6.8:oe&&H===0?5.2:3.5)/Math.max(1,Math.hypot(n,i)),o=H===1?Rt:Ct,l=(n*Math.cos(o)+i*Math.sin(o))*a,c=(n*Math.sin(o)-i*Math.cos(o))*a;if(H===0){let h=Math.ceil(a/.12);for(let u=0;u<h;u++)He(G+l/h,k)||(G+=l/h),He(G,k+c/h)||(k+=c/h);Mi+=a*(r?2.8:oe?3.1:3.7),Si=Math.atan2(n,i),We=1}else fe=z(fe+l*6,0,132),de=z(de+c*6,0,86);st=!0,Re=s+135}else We&&(We=0,Mi=0,st=!0);H===2?(st&&(Ms(),st=!1),vn=!1):(st||vn&&s>=Re)&&(vn=s<Re,vs(vn||skagen.visible&&he.hidden&&H===0)),requestAnimationFrame(Is)}function sl(){fs(),makeBear(),skagen.distance=37,bearStep(0),Mn=Ie("#markers button"),vi(R("#mini canvas"),!0),vi(R("#paper canvas")),At.forEach((s,t)=>{let e=Mn[t].cloneNode(!0);R("#paper").append(e),ys(e,s[5],s[6])}),Pe(0),vs(),R("#loading").remove(),requestAnimationFrame(Is)}sl();})();
+}let e=(r,a)=>le["Key"+r]||le["Arrow"+a]?1:0,n=e("D","Right")-e("A","Left")+Ce[0],i=e("W","Up")-e("S","Down")+Ce[1];if((n||i)&&H!==2){let r=le.ShiftLeft||le.ShiftRight,a=t*(r?6.8:oe&&H===0?5.2:3.5)/Math.max(1,Math.hypot(n,i)),o=H===1?Rt:Ct,l=(n*Math.cos(o)+i*Math.sin(o))*a,c=(n*Math.sin(o)-i*Math.cos(o))*a;if(H===0){let h=Math.ceil(a/.12);for(let u=0;u<h;u++)He(G+l/h,k)||(G+=l/h),He(G,k+c/h)||(k+=c/h);Mi+=a*(r?2.8:oe?3.1:3.7),Si=Math.atan2(n,i),We=1}else fe=z(fe+l*6,0,132),de=z(de+c*6,0,86);st=!0,Re=s+135}else We&&(We=0,Mi=0,st=!0);H===2?(st&&(Ms(),st=!1),vn=!1):(st||vn&&s>=Re)&&(vn=s<Re,vs(vn||(skagen.visible||gomul.visible)&&he.hidden&&H===0)),requestAnimationFrame(Is)}function sl(){fs(),makeBear(),makeGomul(),frogStep(0),skagen.distance=37,bearStep(0),Mn=Ie("#markers button"),vi(R("#mini canvas"),!0),vi(R("#paper canvas")),At.forEach((s,t)=>{let e=Mn[t].cloneNode(!0);R("#paper").append(e),ys(e,s[5],s[6])}),Pe(0),vs(),R("#loading").remove(),requestAnimationFrame(Is)}sl();})();
 
 </script></body></html>
