@@ -141,6 +141,12 @@ body.playing #ui,body.playing canvas{pointer-events:none!important}body.playing 
 }
 @media print{.copyNotes>div{padding:2px}.copyNotes p{line-height:1.32}.copyNotes small{padding:0}.copyNotes>div.selected{background:white}}
 @media(max-width:390px){.copyKey{font-size:11px;gap:2px}.copyKey b:not(:first-child){margin-left:2px}}
+body.match #ui,body.match #view{pointer-events:none!important}body.match #ui>*{visibility:hidden}
+#matchBar{position:fixed;display:flex;z-index:12;bottom:6%;left:50%;transform:translateX(-50%);background:#173f36ed;padding:6px;border-radius:26px;box-shadow:0 3px 18px #14292755}
+#matchBar button{color:white;padding:9px 14px;font-size:15px;border-radius:24px}
+#matchBar button.chosen{background:#c2f47c;color:#193d37}
+#matchBar button:last-child{color:#ffdf89}
+@media(max-width:480px){#matchBar button{padding:9px 8px;font-size:13px}}
 </style></head><body><canvas id="view" tabindex="0" aria-label="근린공원 3D 산책 화면"></canvas><div id="ui"></div><div id="loading">공원을 준비하고 있어요</div><!--
 The MIT License
 
@@ -3724,7 +3730,7 @@ void main() {
 }}}function Do(s,t,e){let n=[],i=t[s[s.length-1]];for(let r of s){let a=t[r];if(i[2]<.08!=a[2]<.08){let o=(.08-i[2])/(a[2]-i[2]);n.push([pt+N*(i[0]+o*(a[0]-i[0]))/.08,Lt-N*(i[1]+o*(a[1]-i[1]))/.08,12.5])}a[2]>=.08&&n.push([pt+N*a[0]/a[2],Lt-N*a[1]/a[2],1/a[2]]),i=a}for(let r=2;r<n.length;r++)hi(n[0],n[r-1],n[r],e)}function Uo(s,t,e,n){let i=t*J-(s.y-U.y)*q,r=i-s.h*q;if(r<.12||i<.12||t<.05)return;let a=Lt-N*(t*q+(s.y-U.y+s.h)*J)/r,o=Lt-N*(t*q+(s.y-U.y)*J)/i,l=Math.max(0,Math.ceil(a)),c=Math.min(Ee,Math.ceil(o));if(l>=c)return;let h=z(Math.floor(Math.log2(s.img[0].h*i/N/s.h)),0,s.img.length-1),{w:u,h:d,p:f}=s.img[h];for(;l<c;l++){let p=(Lt-l)/N,g=(J+p*q)/t,y=(p*J-q)/g+U.y-s.y,_=z(Math.floor(d*(1-y/s.h)),0,d-1)*u,b=pt+N*(e-s.w/2)*g,x=pt+N*(e+s.w/2)*g,L=Math.max(0,Math.ceil(b)),T=Math.min(Ht,Math.ceil(x)),M=u/(x-b),A=(L-b)*M,V=l*Ht+L,xt=g+s.bias*g*g;for(;L<T;L++,V++,A+=M)if(xt>ie[V]){let Z=f[_+(A|0)],ft=Z>>>24;if(ft<55)continue;n&&(Z=dn(Z,4293782458,n)),ft<220&&(Z=dn(Te[V],Z,ft)),ft>135&&(ie[V]=xt),Te[V]=Z}}}var be,fn;function es(s,t){be=s,fn=t}function ns(s,t,e){(!un||Ht!=t||Ee!=e)&&(Ht=s.width=t,Ee=s.height=e,pt=t/2,Lt=e/2,un=s.getContext("2d",{alpha:!1}),ci=un.createImageData(t,e),Te=new Uint32Array(ci.data.buffer),ie=new Float32Array(t*e)),N=Ee*.5/Math.tan(U.fov*Math.PI/360),It=Math.cos(U.yaw),Pt=Math.sin(U.yaw),J=Math.cos(U.pitch),q=Math.sin(U.pitch);let n=U.yaw/Gt+.36;for(let r=0;r<Ee;r++){let a=(Lt-r)/N,o=(q-a*J)/U.y,l=r*Ht,c=(J+a*q)/o;if(o<=0||c>175&&U.y<12){let b=z(Math.floor((.62-Math.atan2(J*a-q,J+q*a))*be.h/.96),0,be.h-1)*be.w;for(let x=0;x<Ht;x++){let L=(x-pt)/N,T=l+x,M=Math.floor((n+Math.atan2(L,J+a*q)/Gt+3)%1+1)%1*be.w|0;Te[T]=be.p[b+M],ie[T]=0}continue}let h=fn[z(Math.round(Math.log2(fn[0].w/160/N/o)),0,fn.length-1)],u=h.w/160,d=(U.x+14+c*Pt-pt/N/o*It)*u,f=(U.z+36-c*It-pt/N/o*Pt)*u,p=It*u/(N*o),g=Pt*u/(N*o),y=h.w-1,_=z(Math.floor((c-13)*(U.y>14?.46:1.22)),0,205);for(let b=0;b<Ht;b++,d+=p,f+=g){let x=(U.y>12||c>128)&&(f<0||f>=h.w||d<0||d>=h.w)?4289646494:h.p[((f|0)&y)*h.w+((d|0)&y)];Te[l+b]=_?dn(x,4293390289,_):x,ie[l+b]=o*.9998}}let i=[];for(let r of ui){let a=r.x-U.x,o=r.z-U.z,l=a*Pt-o*It,c=a*It+o*Pt,h=l*J+U.y*q;h+r.rad<.12||Math.abs(c)>pt/N*h+r.rad*(1+pt/N)||l>142||r.img&&l<(U.y>12?-55:.19)||r.img&&q>.96||r.img&&Math.abs(c)<r.w*.4&&l<5.3&&r.h>1.8&&U.y>2.1&&U.y<8||r.img&&r.h*N/h<1.5||i.push([l,c,r])}i.sort((r,a)=>a[0]-r[0]);for(let[r,a,o]of i){let l=z(Math.floor((r-11)*(U.y>14?.45:1.44)),0,221);if(o.img){Uo(o,r,a,l);continue}let c=o.p.map(u=>Qi(...u)),h=c.map(([u,d,f])=>[pt+N*u/f,Lt-N*d/f,1/f]);for(let[u,d]of o.tris){if(l&&d!==null&&(d=dn(d,4293782458,l)),u.some(f=>c[f][2]<.08)){u.some(f=>c[f][2]>=.08)&&Do(u,c,d);continue}hi(h[u[0]],h[u[1]],h[u[2]],d),u.length===4&&hi(h[u[0]],h[u[2]],h[u[3]],d)}}un.putImageData(ci,0,0)}var pn=[40,101,0],At=[
 ["주출입구","gate",...pn,40,99,3.6,"남쪽 주동선 · 폭 9m","남북 중심축","입구에서 중앙광장과 계단, 전망대를 한 축에 놓았어요. 길 양쪽의 나무가 광장 쪽으로 시선을 이끌어요."],
 ["중앙광장","pin",40,67,0,40,62.5,1.8,"폭 15m · 계획고 +10.3m","수목보호대 1 × 1m · 4개","서쪽 운동장과 동쪽 놀이터를 잇는 중심이에요. 북쪽을 보면 계단과 바로 옆의 지그재그 램프가 보여요."],
-["운동장","aerial",18.5,57,Math.PI,18.5,59,2,"다목적 운동공간 28 × 40m","테니스 코트 24 × 11m","남북으로 긴 코트 두 면을 나란히 배치했어요. 코트 밑 맹암거와 남쪽 집수정 연결은 배수도에서 볼 수 있어요."],
+["운동장","aerial",18.5,57,Math.PI,18.5,59,2,"다목적 운동공간 28 × 40m","테니스 코트 24 × 11m","남북으로 긴 코트 두 면을 나란히 배치했어요. 서쪽 코트에서 대왕감자와 작은감자가 테니스를 쳐요. 빠른 이동에서 감자 테니스 관전을 눌러 보세요. 코트 밑 맹암거와 남쪽 집수정 연결은 배수도에서 볼 수 있어요."],
 ["놀이터","person",49.7,68.25,2.91,59.5,76,3.6,"놀이시설 6종","탄성 포장 · 양측 배수로 · 지중 맹암거","중앙광장에서 음수대 옆으로 들어와 놀이기구 타기 버튼을 눌러 직접 타 보세요. 3연식 시소, 2연식 그네, 두 줄 미끄럼틀, 4단 철봉, 정글짐, 회전무대를 둘러보세요. 배수도에서 놀이터 맹암거를 선택하면 바닥 아래의 물길을 볼 수 있어요."],
 ["전망쉼터","eye",40,36,Math.PI,37,36,3.6,"전망 및 휴게공간 · +14.5m","퍼걸러 3 × 5m · 2개","남쪽으로 시선을 돌리면 광장과 주출입구가 한 줄로 보여요. 공원 전체에 벤치 20개와 음수대 1개를 배치했어요."],
 ["산책로","walk",68,29,.65,66,31,3,"순환 산책로 · 폭 2m","북동쪽 산책 출입구","전망대에서 숲을 따라 내려가면 동쪽 부출입구와 만나요. 경사지에 모아 심은 관목과 경계의 상록수를 살펴보세요."],
@@ -4005,7 +4011,7 @@ function vi(s,t=false){
  e.restore()
 }
 function ds(s,t,e,n,i,r,a,o){let[l,c]=ke(t,e,n),[,h]=ke(t,e+1.83,n);s.save();let u=(c-h)/342;if(u<0||!isFinite(u)){s.restore();return}s.translate(l,c),s.scale(u,u);let d=s.createRadialGradient(0,0,0,0,0,111);d.addColorStop(0,"#46250891"),d.addColorStop(.45,"#54342761"),d.addColorStop(1,"#392d1600"),!ride&&E(s,39,0,111,25,d,.083);let f=Math.sin(i)*r;s.translate(0,(ride?.sit?94:0)-342-8*Math.abs(f)+(ke(t,e+hopY,n)[1]-c)/u),s.lineCap="round",s.lineJoin="round";let p="#fff7d6",g="#654029",y="#492c26",_="#542d25",b="#f5b178";function x(M,A,V,xt,Z,ft){mt(s,M,A,V,xt,Z,ft)}for(let M of[-1,1]){let A=f*M,V=M*28;s.save(),s.translate(V,234),s.rotate(ride?.sit?-M*.37:A*.18),s.scale(1,1+A*.12),x(-14,9,28,63,13,$(s,13,61,"#bb643e",b,"#fedb9e")),x(-15,50,30,38,6,p),x(-15,54,30,5,7,"#e48243"),x(-20,74,41,34,11,y),x(-18,68,36,32,10,"#94512b"),x(-16,76,33,20,8,"#b66c37"),x(-20,96,41,7,3,"#3e2c23"),s.restore()}x(-54,194,108,58,25,"#25484c");for(let M of[-1,1])s.save(),s.translate(M*27,221),s.rotate(M*.063),x(-25,0,51,46,8,"#304a51"),x(-26,39,53,7,3,"#557277"),s.restore();x(-52,123,104,108,28,$(s,140,230,"#efb87a","#ffefbd","#ffd587"));for(let M of[-1,1])s.save(),s.translate(M*49,148),s.rotate(ride?.arms?-M*2.57:ride?.id===1?-M*1.93:-M*.22-M*f*.33),x(-14,27,28,58,14,$(s,32,90,"#cb7649","#ffc68d","#ffb579")),E(s,0,84,15,17,b),x(-20,-6,41,52,15,"#f9da95"),x(-21,34,42,10,4,p),s.restore();let L=Math.cos(a)>=-.3;s.save(),s.translate(Math.sin(a)*11,0),E(s,0,105,69,63,_);for(let M=-3;M<=3;M++)E(s,M*17,138-Math.abs(M)*3,18,26,T(M));function T(M){return["#73402a","#603024","#472521"][Math.abs(M)%3]}for(let M of[-1,1])E(s,M*62,122,13,15,b),E(s,M*63,124,7,8,"#d57b55");if(!L){E(s,0,106,63,56,b);for(let M of[-1,1])E(s,M*30,117,6,10,y),E(s,M*39,132,11,5,"#e99571");Ut(s,[[-5,137],[0,140],[5,137]],y,3)}if(s.rotate(.028),E(s,1,86,96,27,"#9c5423"),E(s,0,81,97,29,$(s,51,104,"#ffda68","#f0a32b","#eb8a1e")),E(s,-3,76,95,29,$(s,52,104,"#ffe990","#fbc34e","#ffdb69")),x(-61,11,122,80,31,$(s,9,88,"#ffec8b","#ffca4a","#f69824")),E(s,0,61,62,20,"#a45b29"),x(-62,49,124,19,7,"#985227"),E(s,0,48,62,19,"#f5a129"),x(-61,19,122,38,11,$(s,16,59,"#ffda58","#ffac28")),E(s,-1,22,58,17,"#ffe278"),Ut(s,[[-50,27],[-45,41],[-44,47]],"#ffef9a",5),x(33,56,16,13,2,"#e2a85c"),x(36,58,10,8,1,"#874a2c"),s.restore(),L){s.save(),s.translate(-Math.sin(a)*23,0),x(-47,151,94,89,19,"#452d27");for(let M of[-1,1])x(M*46-10,181,21,45,7,"#704128"),x(M*46-11,182,22,14,5,"#d27835");x(-45,146,90,89,20,$(s,156,233,"#9e5226","#c77934","#914321")),x(-43,214,86,20,10,"#804026"),x(-37,184,74,41,9,"#8a4423"),x(-35,184,70,36,9,"#e08a38"),x(-45,146,90,43,14,$(s,150,189,"#f3a84b","#d57727"));for(let M of[-1,1])x(M*25-5,151,10,51,3,"#794023"),x(M*25-6,185,12,12,2,"#fadd8c"),x(M*25-4,188,8,6,1,"#733c23");x(-10,161,20,13,3,"#fff0bd"),ot(s,[[-7,172],[0,163],[7,172]],"#b57632"),x(-53,132,106,25,13,$(s,132,157,"#abdeb3","#51a491","#20695d"));for(let M of[-1,1])x(31*M-5,132,10,25,3,"#6c3924"),E(s,M*49,145,6,12,"#428c80"),E(s,M*49,145,3,7,"#1c655f");s.restore()}s.restore()}var Xo={walk:"M14 5a1.6 1.6 0 1 1 0-3.2A1.6 1.6 0 0 1 14 5ZM6 12l1-4 5-1 3 5 4 1M13 9l-2 6 4 3 1 4M10 16l-2 4-4 1",aerial:"m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5",plan:"m2 5 6-2 8 3 6-2v15l-6 2-8-3-6 2zM8 3v15M16 6v15",pin:"M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0",info:"M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM12 11v6M12 7.2v.2",help:"M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM9 9a3 3 0 1 1 4.5 2.6Q12 12.5 12 14M12 17h.01",full:"M3 9V4q0-1 1-1h5m6 0h5q1 0 1 1v5m0 6v5q0 1-1 1h-5m-6 0H4q-1 0-1-1v-5",small:"M9 3v6H3m18 0h-6V3M3 15h6v6m6 0v-6h6",mouse:"M5 9c0-9 14-9 14 0v6c0 9-14 9-14 0zM12 6v4",eye:"M2 12Q12-4 22 12 12 28 2 12ZM15.5 12a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0",person:"M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM5 21v-2a7 6 0 0 1 14 0v2Z",home:"M3 12a9 9 0 1 1 2.5 6M3 4v8h7",minus:"M5 12h14",plus:"M5 12h14M12 5v14",close:"M6 6l12 12M18 6 6 18",tent:"M3 20 14 3m-4 0 11 17H3l9-12 9 12m-13 0 4-7 4 7",tree:"M12 21v-5m-5 2c-5 0-6-7-2-9 0-9 13-9 13-1 6 2 4 10-1 10z",water:"M2 8q2.5-3 5 0t5 0 5 0 5 0M2 13q2.5-3 5 0t5 0 5 0 5 0M2 18q2.5-3 5 0t5 0 5 0 5 0",house:"m2 11 10-8 10 8M5 9v12h14V9M10 21v-7h4v7",car:"m4 10 2-6h12l2 6m1 8H3v-6l1-2h16l1 2zM3 18v2h2v-2m14 0v2h2v-2M6 14h2m8 0h2",gate:"M3 20V7h18v13M2 7l2-4h16l2 4m-8 13v-5h3v5M7 10h10",bath:"M3 18v-9c0-7 7-8 10-4m-2 3 5-5 4 8zM11 14v2m5 0v2m4-2v2m-8 1v2",flag:"M5 22V4q4-3 8-1t7 0v11q-3 2-7 0t-8 0",layers:"M3 4h13v10H3zM7 18h13V8M10 22h13V12",compass:"m12 2 7 19-7-4-7 4z",expand:"M4 10V4h6m4 16h6v-6m-6-10h6v6M4 14v6h6",route:"M6 10a3 3 0 1 1 0-6 3 3 0 1 1 0 6Zm12 10a3 3 0 1 1 0-6 3 3 0 1 1 0 6ZM9 7h6c6 0 6 5 0 5H9c-6 0-6 5 0 5h6"},it=(s,t=21)=>'<svg width="'+t+'" height="'+t+'" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.95"><path d="'+Xo[s]+'"/></svg>',qo='<svg viewBox="0 0 54 54" width="48" height="48"><circle cx="34" cy="14" r="8" fill="#ffde87"/><path d="M3 43 19 5l17 38" fill="#a3da8b"/><path d="M17 44 33 21l17 23" fill="#5cba95"/><path d="M6 46h44M15 37h19m-14-6h16m-12-6h14" stroke="#fff4d1" stroke-width="3"/></svg>',Kt=(s,t,e,n="round")=>'<button class="'+n+'" id="'+s+'" title="'+e+'" aria-label="'+e+'">'+it(t)+"</button>",Yo=["산책","조감도","평면도"],xi=["#e5842a","#5a9228","#278ebb","#9c6438","#536b83","#8c6146","#3a8679","#2987ac","#208164"];function ps(){document.querySelector("#ui").innerHTML=`
- <div class="brand glass">${qo}<div><h1>뾰족근린공원</h1><div>조경기사 실기 · 2007년 2회</div></div></div>
+ <div class="brand glass">${qo}<div><h1>뾰족근린공원</h1><div>조경기사 실기 · p.323</div></div></div>
  <nav class="glass" aria-label="시점 선택">${Yo.map((s,t)=>'<button data-mode="'+t+'">'+it(["walk","aerial","plan"][t])+s+"</button>").join("")}<button id="waterTab" aria-pressed="false"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2Q5 11 5 15a7 7 0 0 0 14 0Q19 11 12 2Z M9 15q0 3 3 3"/></svg>배수도</button></nav>
  <div id="top">${Kt("pins","pin","장소 이름 숨기기")}${Kt("help","help","조작 방법")}${Kt("full","full","전체 화면")}</div>
  <div id="markers">${At.map(([s,t],e)=>'<button class="marker" data-info="'+e+'" style="--c:'+xi[e]+'">'+it(t,18)+s+"</button>").join("")}</div>
@@ -4015,7 +4021,7 @@ function ds(s,t,e,n,i,r,a,o){let[l,c]=ke(t,e,n),[,h]=ke(t,e+1.83,n);s.save();let
  <div id="right"><div id="aerialAct">${Kt("zin","plus","확대")}${Kt("zout","minus","축소")}</div>${Kt("home","home","처음 위치로")}${Kt("pov","eye","1인칭 시점")}<button id="hop" title="점프 (Space)" aria-keyshortcuts="Space"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10l7-7 7 7M12 4v12M4 21h16"/></svg>점프</button><button id="pace" class="glass" aria-pressed="true" title="보통 걷기로 전환 (F)">${it("walk",20)}<span>빠른 걷기</span></button><button id="go">${it("route",22)}빠른 이동</button></div>
  <section id="map" hidden><div id="sheet"><div id="guide"><h2>시설 배치도</h2><button id="plans">시험 도면 · 수량표</button></div><div id="paper"><canvas width="960" height="1260"></canvas><i></i></div><div id="read"><span>조경기사 실기 · 근린공원</span><span>전체 약 80 × 105 m</span></div></div></section>
  <div id="shade" hidden></div><aside id="panel" hidden><div id="content"></div>${Kt("close","close","닫기")}</aside><div id="toast" hidden></div>
- `}var ms='<div class="keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></div> 이동 <em></em>'+it("mouse",18)+" 드래그로 시점 회전 <em></em> <kbd>Shift</kbd> 달리기 <em></em> <kbd>Space</kbd> 점프";var R=s=>document.querySelector(s),ct=R("#view"),Yu=R("#ui"),[G,k,Ct]=pn,oe=!0,ce=.205,H=0,jt=1.055,Rt=-.145,ue=119,ut=!1,yn=5.26,fe=40,de=55,le={},Ce=[0,0],Mi=0,Si=0,We=0,st=!0,vn=!1;function vs(s=!1){let t=innerWidth,e=innerHeight,n=Math.min(s?.92:1.52,(s?1010:1880)/t,(s?720:1370)/e),i=ride?ride.lift:ss(G,k);if(ride){let a=5.4;Object.assign(U,{x:G-Math.sin(Ct)*a,z:k+Math.cos(Ct)*a,yaw:Ct,y:i+3.03,pitch:.4,fov:innerWidth<innerHeight?65:54})}else if(H){let a=ue*Math.max(1,.85*e/t);Object.assign(U,{x:fe-a*Math.cos(jt)*Math.sin(Rt),z:de+a*Math.cos(jt)*Math.cos(Rt),yaw:Rt,y:3+a*Math.sin(jt),pitch:jt,fov:56})}else{let a=ut?0:yn;if(a){for(let o=.24;o<a;o+=.2)if(He(G-Math.sin(Ct)*o,k+Math.cos(Ct)*o,.05,1.2+o*.42)){a=Math.max(.9,o-.28);break}}Object.assign(U,{x:G-Math.sin(Ct)*a,z:k+Math.cos(Ct)*a,yaw:Ct,y:i+hopY*(ut?1:.27)+(ut?1.61:1.1+.4*a+Math.max(-.34,(ce-.225)*a)),pitch:ut?ce-.225:ce,fov:t/e<1?68:56})}ns(ct,Math.round(t*n),Math.round(e*n));let r=ct.getContext("2d");!H&&!ut&&U.y>2.01&&ds(r,G,i,k,Mi,We,Si,Ct),st=!1,Ms()}var Wt=!0,gs,Mn;var _s=-1;var bi=null,Re=0,Ie=s=>Array.from(document.querySelectorAll(s));ps();var Zo=R("#map"),Jo=R("#content"),he=R("#panel"),Ei=R("#shade"),Qt=s=>{let t=R("#toast");t.innerText=s,t.hidden=!1,clearTimeout(gs),gs=setTimeout(()=>t.hidden=!0,1900)};function ys(s,t,e){s.style.left=t/80*100+"%",s.style.top=e/105*100+"%"}function $o(){
+ `}var ms='<div class="keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></div> 이동 <em></em>'+it("mouse",18)+" 드래그로 시점 회전 <em></em> <kbd>Shift</kbd> 달리기 <em></em> <kbd>Space</kbd> 점프";var R=s=>document.querySelector(s),ct=R("#view"),Yu=R("#ui"),[G,k,Ct]=pn,oe=!0,ce=.205,H=0,jt=1.055,Rt=-.145,ue=119,ut=!1,yn=5.26,fe=40,de=55,le={},Ce=[0,0],Mi=0,Si=0,We=0,st=!0,vn=!1;function vs(s=!1){let t=innerWidth,e=innerHeight,n=Math.min(s?.92:1.52,(s?1010:1880)/t,(s?720:1370)/e),i=ride?ride.lift:ss(G,k);if(rally.view)matchCam();else if(ride){let a=5.4;Object.assign(U,{x:G-Math.sin(Ct)*a,z:k+Math.cos(Ct)*a,yaw:Ct,y:i+3.03,pitch:.4,fov:innerWidth<innerHeight?65:54})}else if(H){let a=ue*Math.max(1,.85*e/t);Object.assign(U,{x:fe-a*Math.cos(jt)*Math.sin(Rt),z:de+a*Math.cos(jt)*Math.cos(Rt),yaw:Rt,y:3+a*Math.sin(jt),pitch:jt,fov:56})}else{let a=ut?0:yn;if(a){for(let o=.24;o<a;o+=.2)if(He(G-Math.sin(Ct)*o,k+Math.cos(Ct)*o,.05,1.2+o*.42)){a=Math.max(.9,o-.28);break}}Object.assign(U,{x:G-Math.sin(Ct)*a,z:k+Math.cos(Ct)*a,yaw:Ct,y:i+hopY*(ut?1:.27)+(ut?1.61:1.1+.4*a+Math.max(-.34,(ce-.225)*a)),pitch:ut?ce-.225:ce,fov:t/e<1?68:56})}ns(ct,Math.round(t*n),Math.round(e*n));let r=ct.getContext("2d");!rally.view&&!H&&!ut&&U.y>2.01&&ds(r,G,i,k,Mi,We,Si,Ct),matchLabels(r),st=!1,Ms()}var Wt=!0,gs,Mn;var _s=-1;var bi=null,Re=0,Ie=s=>Array.from(document.querySelectorAll(s));ps();var Zo=R("#map"),Jo=R("#content"),he=R("#panel"),Ei=R("#shade"),Qt=s=>{let t=R("#toast");t.innerText=s,t.hidden=!1,clearTimeout(gs),gs=setTimeout(()=>t.hidden=!0,1900)};function ys(s,t,e){s.style.left=t/80*100+"%",s.style.top=e/105*100+"%"}function $o(){
  let best=Infinity,idx=0;At.forEach((p,i)=>{let d=Math.hypot(G-p[5],k-p[6]);if(d<best){idx=i;best=d}});
  R('.where span').textContent=G>=46&&G<=71&&k>=66&&k<=87?"놀이터":At[idx][0]
 }
@@ -4025,9 +4031,13 @@ function jumpNow(){
  hopTime=.72;st=true;
 }
 function land(){hopTime=hopY=0;st=true}
-function Pe(s){R("#water").hidden=true;R("#go").hidden=false;R("#waterTab").classList.remove("active");R("#waterTab").setAttribute("aria-pressed","false");finishRide();land();R("#hop").hidden=!!s;if(H=s,bn(),document.body.dataset.mode=s,Zo.hidden=s!==2,Ie("nav [data-mode]").forEach((t,e)=>{t.classList.toggle("active",s==e),t.setAttribute("aria-pressed",s==e)}),R("#pace").hidden=!!s,R("#pov").hidden=!!s,R("#home").hidden=s===2,R("#mini").hidden=s===2,R("#aerialAct").hidden=s!==1,R("#markers").hidden=s===2||!Wt,R("#controls").hidden=s===2,R("#controls").innerHTML=s===0?ms:it("mouse",18)+" 드래그로 회전 <em></em> 휠로 확대·축소 <em></em> 지면을 눌러 산책",s===2)for(let t of Ie("#paper .marker"))t.hidden=!Wt;st=!0}function bn(){le={},Ce=[0,0],We=0,bi=null,R("#stick i").style.transform="none",Si=0,lt=null,st=!0}function Ti(s,t,e=0){finishRide();G=s,k=t,Ct=e,ce=.205,yn=5.26,Pe(0),qe()}function Ko(s){let[t,,e,n,i]=At[s];Ti(e,n,i),Qt(t+" 도착")}function Ss(s){if(!s||s[0]<0||s[0]>80||s[1]<0||s[1]>105)return Qt("근린공원 안쪽을 선택해 줘");for(let t=0;t<6;t+=.45)for(let e=0;e<6.28;e+=.45){let n=s[0]+t*Math.sin(e),i=s[1]+t*Math.cos(e);if(!He(n,i)){Ti(n,i,t?Math.atan2(s[0]-n,i-s[1]):0),Qt(t?"가까운 빈자리로 이동했어":"산책 위치를 옮겼어");return}}Qt("물가나 건물이 아닌 곳을 선택해 줘")}var bs;function Ai(s){finishRide();land();he.hidden&&(bs=document.activeElement),bn(),he.hidden=Ei.hidden=!1,Jo.innerHTML=s,he.scrollTop=0,R("#close").focus()}function qe(){he.hidden||(he.hidden=Ei.hidden=!0,bs?.focus({preventScroll:!0}))}function jo(s){let[t,e,n,i,r,a,o,l,c,h,u]=At[s];Ai("<h2>"+t+'</h2><div class="fact">'+it(e)+" "+c+'</div><div class="fact">'+it("plan")+" "+h+"</div><p>"+u+'</p><button class="wide" data-jump="'+s+'">'+it("walk")+"여기서 산책하기</button>")}function Es(){oe=!oe;let s=R("#pace"),t=oe?"빠른 걷기":"보통 걷기";s.setAttribute("aria-pressed",String(oe)),s.title=oe?"보통 걷기로 전환 (F)":"빠른 걷기로 전환 (F)",s.querySelector("span").textContent=t,Qt(t),ct.focus({preventScroll:!0})}function Qo(){Ai('<h2>빠른 이동</h2><div class="dest">'+At.map(([s,t],e)=>'<button data-jump="'+e+'" style="--c:'+xi[e]+'">'+it(t,22)+s+"</button>").join("")+"</div>")}function Ts(){Ai('<h2>산책 가이드</h2><p>배수도에서 손제도 순서를 보고, 상세 배수도에서 경로를 고르면 예상 흐름과 구간별 낙차를 확인할 수 있어요.</p><p>평면도에서 <b>시험 도면 · 수량표</b>를 누르면 설계개념도, 시설물배치도, 배식설계도를 볼 수 있어요.</p><p><b>놀이터</b>　빠른 이동에서 놀이터를 고른 뒤 놀이기구 타기를 눌러요. 내리기 또는 Esc로 산책을 계속할 수 있어요.</p><p><b>이동</b>　W A S D 또는 방향키를 눌러 걸어. 처음에는 빠른 걷기로 시작해. 오른쪽 속도 버튼이나 F키로 보통 걷기와 빠른 걷기를 바꿀 수 있어. Shift를 누른 채 움직이면 달릴 수 있어. 점프는 스페이스바나 오른쪽 점프 버튼을 눌러. 걸으면서도 뛸 수 있어. 휴대폰에선 왼쪽 조이스틱을 밀어 줘.</p><p><b>시점</b>　빈 화면을 드래그해 주위를 둘러보고, 휠이나 두 손가락으로 거리를 조절해. 눈 모양을 누르면 1인칭과 3인칭이 전환돼.</p><p><b>조감도 · 평면도</b>　원하는 곳을 누르면 그 위치로 이동해. 장소 이름을 누르면 시험 규격과 배치 설명이 나와.</p><p><b>단축키</b>　V 시점 전환 · M 지도 · R 처음 위치 · Esc 닫기</p><small>2007년 2회 조경기사 실기 근린공원설계 도면을 참고한 학습용 모형입니다. 남쪽 폭 80m, 서쪽 길이 60m, 동쪽 길이 105m예요. 손도면의 식재 위치와 세부 지형, 시설물 형태는 추정해 표현했습니다.</small><button id="okay" class="wide">확인</button>')}function As(){H===1?(fe=40,de=55,Rt=-.145,jt=1.055,ue=119,st=!0):(ut=!1,ws(),Ti(...pn))}function ws(){R("#pov").innerHTML=it(ut?"person":"eye"),R("#pov").title=ut?"3인칭 시점":"1인칭 시점",R("#pov").setAttribute("aria-label",R("#pov").title)}function Cs(){ut=!ut,ce=ut?.271:.205,ws(),Qt(ut?"1인칭 시점":"3인칭 시점"),st=!0}function Sn(s){if(H===1)ue=z(ue*s,18,195);else if(ut){Qt("3인칭에서 카메라 거리를 조절할 수 있어");return}else yn=z(yn*s,2.75,10);st=!0}function tl(){Wt=!Wt,R("#markers").hidden=!Wt||H===2,R("#pins").classList.toggle("off",!Wt),R("#pins").title=Wt?"장소 이름 숨기기":"장소 이름 표시",R("#pins").setAttribute("aria-label",R("#pins").title),Ie("#paper .marker").forEach(s=>s.hidden=!Wt),st=!0}var yi=!1;function el(){yi=!!document.fullscreenElement,R("#full").innerHTML=it(yi?"small":"full"),R("#full").title=yi?"전체 화면 종료":"전체 화면",R("#full").setAttribute("aria-label",R("#full").title),st=!0}async function nl(){try{document.fullscreenElement?await document.exitFullscreen():await document.documentElement.requestFullscreen()}catch{Qt("이 브라우저에서는 전체 화면을 지원하지 않아")}}document.addEventListener("fullscreenchange",el);R("#hop").addEventListener("pointerdown",e=>{if(e.button===0){e.preventDefault();jumpNow()}});
+function Pe(s){stopRally();R("#water").hidden=true;R("#go").hidden=false;R("#waterTab").classList.remove("active");R("#waterTab").setAttribute("aria-pressed","false");finishRide();land();R("#hop").hidden=!!s;if(H=s,bn(),document.body.dataset.mode=s,Zo.hidden=s!==2,Ie("nav [data-mode]").forEach((t,e)=>{t.classList.toggle("active",s==e),t.setAttribute("aria-pressed",s==e)}),R("#pace").hidden=!!s,R("#pov").hidden=!!s,R("#home").hidden=s===2,R("#mini").hidden=s===2,R("#aerialAct").hidden=s!==1,R("#markers").hidden=s===2||!Wt,R("#controls").hidden=s===2,R("#controls").innerHTML=s===0?ms:it("mouse",18)+" 드래그로 회전 <em></em> 휠로 확대·축소 <em></em> 지면을 눌러 산책",s===2)for(let t of Ie("#paper .marker"))t.hidden=!Wt;st=!0}function bn(){le={},Ce=[0,0],We=0,bi=null,R("#stick i").style.transform="none",Si=0,lt=null,st=!0}function Ti(s,t,e=0){finishRide();G=s,k=t,Ct=e,ce=.205,yn=5.26,Pe(0),qe()}function Ko(s){let[t,,e,n,i]=At[s];Ti(e,n,i),Qt(t+" 도착")}function Ss(s){if(!s||s[0]<0||s[0]>80||s[1]<0||s[1]>105)return Qt("근린공원 안쪽을 선택해 줘");for(let t=0;t<6;t+=.45)for(let e=0;e<6.28;e+=.45){let n=s[0]+t*Math.sin(e),i=s[1]+t*Math.cos(e);if(!He(n,i)){Ti(n,i,t?Math.atan2(s[0]-n,i-s[1]):0),Qt(t?"가까운 빈자리로 이동했어":"산책 위치를 옮겼어");return}}Qt("물가나 건물이 아닌 곳을 선택해 줘")}var bs;function Ai(s){finishRide();land();he.hidden&&(bs=document.activeElement),bn(),he.hidden=Ei.hidden=!1,Jo.innerHTML=s,he.scrollTop=0,R("#close").focus()}function qe(){he.hidden||(he.hidden=Ei.hidden=!0,bs?.focus({preventScroll:!0}))}function jo(s){let[t,e,n,i,r,a,o,l,c,h,u]=At[s];Ai("<h2>"+t+'</h2><div class="fact">'+it(e)+" "+c+'</div><div class="fact">'+it("plan")+" "+h+"</div><p>"+u+'</p><button class="wide" data-jump="'+s+'">'+it("walk")+"여기서 산책하기</button>")}function Es(){oe=!oe;let s=R("#pace"),t=oe?"빠른 걷기":"보통 걷기";s.setAttribute("aria-pressed",String(oe)),s.title=oe?"보통 걷기로 전환 (F)":"빠른 걷기로 전환 (F)",s.querySelector("span").textContent=t,Qt(t),ct.focus({preventScroll:!0})}function Qo(){Ai('<h2>빠른 이동</h2><button class="wide" id="potatoes" style="margin:0 0 12px">감자 테니스 관전</button><div class="dest">'+At.map(([s,t],e)=>'<button data-jump="'+e+'" style="--c:'+xi[e]+'">'+it(t,22)+s+"</button>").join("")+"</div>")}function Ts(){Ai('<h2>산책 가이드</h2><p>배수도에서 손제도 순서를 보고, 상세 배수도에서 경로를 고르면 예상 흐름과 구간별 낙차를 확인할 수 있어요.</p><p>평면도에서 <b>시험 도면 · 수량표</b>를 누르면 설계개념도, 시설물배치도, 배식설계도를 볼 수 있어요.</p><p><b>놀이터</b>　빠른 이동에서 놀이터를 고른 뒤 놀이기구 타기를 눌러요. 내리기 또는 Esc로 산책을 계속할 수 있어요.</p><p><b>이동</b>　W A S D 또는 방향키를 눌러 걸어. 처음에는 빠른 걷기로 시작해. 오른쪽 속도 버튼이나 F키로 보통 걷기와 빠른 걷기를 바꿀 수 있어. Shift를 누른 채 움직이면 달릴 수 있어. 점프는 스페이스바나 오른쪽 점프 버튼을 눌러. 걸으면서도 뛸 수 있어. 휴대폰에선 왼쪽 조이스틱을 밀어 줘.</p><p><b>시점</b>　빈 화면을 드래그해 주위를 둘러보고, 휠이나 두 손가락으로 거리를 조절해. 눈 모양을 누르면 1인칭과 3인칭이 전환돼.</p><p><b>조감도 · 평면도</b>　원하는 곳을 누르면 그 위치로 이동해. 장소 이름을 누르면 시험 규격과 배치 설명이 나와.</p><p><b>단축키</b>　V 시점 전환 · M 지도 · R 처음 위치 · Esc 닫기</p><small>2007년 2회 조경기사 실기 근린공원설계 도면을 참고한 학습용 모형입니다. 남쪽 폭 80m, 서쪽 길이 60m, 동쪽 길이 105m예요. 손도면의 식재 위치와 세부 지형, 시설물 형태는 추정해 표현했습니다.</small><button id="okay" class="wide">확인</button>')}function As(){H===1?(fe=40,de=55,Rt=-.145,jt=1.055,ue=119,st=!0):(ut=!1,ws(),Ti(...pn))}function ws(){R("#pov").innerHTML=it(ut?"person":"eye"),R("#pov").title=ut?"3인칭 시점":"1인칭 시점",R("#pov").setAttribute("aria-label",R("#pov").title)}function Cs(){ut=!ut,ce=ut?.271:.205,ws(),Qt(ut?"1인칭 시점":"3인칭 시점"),st=!0}function Sn(s){if(H===1)ue=z(ue*s,18,195);else if(ut){Qt("3인칭에서 카메라 거리를 조절할 수 있어");return}else yn=z(yn*s,2.75,10);st=!0}function tl(){Wt=!Wt,R("#markers").hidden=!Wt||H===2,R("#pins").classList.toggle("off",!Wt),R("#pins").title=Wt?"장소 이름 숨기기":"장소 이름 표시",R("#pins").setAttribute("aria-label",R("#pins").title),Ie("#paper .marker").forEach(s=>s.hidden=!Wt),st=!0}var yi=!1;function el(){yi=!!document.fullscreenElement,R("#full").innerHTML=it(yi?"small":"full"),R("#full").title=yi?"전체 화면 종료":"전체 화면",R("#full").setAttribute("aria-label",R("#full").title),st=!0}async function nl(){try{document.fullscreenElement?await document.exitFullscreen():await document.documentElement.requestFullscreen()}catch{Qt("이 브라우저에서는 전체 화면을 지원하지 않아")}}document.addEventListener("fullscreenchange",el);R("#hop").addEventListener("pointerdown",e=>{if(e.button===0){e.preventDefault();jumpNow()}});
 R("#hop").addEventListener("click",e=>{if(e.detail===0)jumpNow()});
-var il={pace:Es,help:Ts,go:Qo,home:As,pov:Cs,pins:tl,full:nl,mini:()=>Pe(2),zin:()=>Sn(.84),zout:()=>Sn(1.19),close:qe,okay:qe};document.addEventListener("click",s=>{let t=s.target.closest("button");if(s.target===Ei)return qe();if(t)if(t.dataset.mode!=null){let e=+t.dataset.mode;e===1&&H!==1&&(fe=40,de=55,ue=119,jt=1.055,Rt=-.145),Pe(e)}else t.dataset.info!=null?jo(+t.dataset.info):t.dataset.jump!=null?Ko(+t.dataset.jump):il[t.id]?.()});R("#paper canvas").onclick=s=>{let t=s.currentTarget.getBoundingClientRect();Ss([(s.clientX-t.left)/t.width*80,(s.clientY-t.top)/t.height*105])};var lt=null,Le={},Xe=0;function wi(){let s=Object.values(Le);return s.length>=2?Math.hypot(s[0][0]-s[1][0],s[0][1]-s[1][1]):0}ct.onpointerdown=s=>{ct.focus({preventScroll:!0}),ct.setPointerCapture(s.pointerId),Le[s.pointerId]=[s.clientX,s.clientY],Xe=wi(),lt={x:s.clientX,y:s.clientY,turn:0,id:s.pointerId,pan:s.button===2||s.shiftKey}};ct.onpointermove=s=>{if(!lt||!Le[s.pointerId])return;Le[s.pointerId]=[s.clientX,s.clientY];let t=wi();if(Xe&&t){Sn(Xe/t),Xe=t,lt.turn=20;return}if(s.pointerId!==lt.id)return;let e=s.clientX-lt.x,n=s.clientY-lt.y;lt.x=s.clientX,lt.y=s.clientY,lt.turn+=Math.abs(e)+Math.abs(n),H?lt.pan?(fe=z(fe-(e*Math.cos(Rt)+n*Math.sin(Rt))*ue/innerHeight,0,80),de=z(de-(e*Math.sin(Rt)-n*Math.cos(Rt))*ue/innerHeight,0,105)):(Rt-=e*.006,jt=z(jt-n*.004,.3,1.49)):(Ct-=e*.005,ce=z(ce-n*.0035,ut?-.65:-.12,ut?1.22:.95)),st=!0,Re=performance.now()+145};ct.oncontextmenu=s=>s.preventDefault();ct.onpointerup=ct.onpointercancel=s=>{delete Le[s.pointerId],Xe=wi(),lt&&s.pointerId===lt.id&&(s.type==="pointerup"&&H===1&&lt.turn<5&&(()=>{let x=s.clientX*ct.width/innerWidth,y=s.clientY*ct.height/innerHeight,p=ts(x,y);for(let j=0;j<5&&p;j++)p=ts(x,y,ss(...p));Ss(p)})(),lt=null,st=!0,Re=0)};ct.onwheel=s=>{s.preventDefault(),Sn(Math.exp(z(s.deltaY,-125,125)*.0016)),Re=performance.now()+148};var pe=R("#stick");function Rs(s){if(s.pointerId!==bi)return;let t=pe.getBoundingClientRect(),e=(s.clientX-t.x)/t.width*2-1,n=(s.clientY-t.y)/t.height*2-1,i=Math.max(.64,Math.hypot(e,n));Ce=[e/i,-n/i],pe.firstChild.style.transform="translate("+Ce[0]*35+"px,"+-Ce[1]*35+"px)"}pe.onpointerdown=s=>{pe.setPointerCapture(bi=s.pointerId),Rs(s)};pe.onpointermove=Rs;pe.onpointerup=pe.onpointercancel=()=>{bn()};addEventListener("blur",()=>{bn(),Le={}});addEventListener("resize",()=>{st=!0});addEventListener("keydown",s=>{if(s.code==="Escape"){he.hidden?H&&Pe(0):qe();return}if(!he.hidden){if(s.key==="Tab"){let t=Ie("#panel button");s.shiftKey&&document.activeElement===t[0]?(s.preventDefault(),t.at(-1).focus()):!s.shiftKey&&document.activeElement===t.at(-1)&&(s.preventDefault(),t[0].focus())}return}if(s.code==="Space"&&!H&&!s.altKey&&!s.ctrlKey&&!s.metaKey){s.preventDefault();if(!s.repeat)jumpNow();return}s.ctrlKey||s.altKey||s.metaKey||(s.code.startsWith("Arrow")&&s.preventDefault(),le[s.code]=!0,s.repeat||(s.code==="KeyM"&&Pe(H===2?0:2),s.code==="KeyV"&&!H&&Cs(),s.code==="KeyR"&&As(),s.code==="KeyF"&&H===0&&Es(),s.code==="KeyH"&&Ts()))});addEventListener("keyup",s=>le[s.code]=!1);var xs=performance.now();function Is(s){let t=z((s-xs)/1e3,.001,.095);xs=s;if(ride){tickRide(t);vs(true);requestAnimationFrame(Is);return}if(hopTime>0){
+var il={potatoes:()=>watchRally(),pace:Es,help:Ts,go:Qo,home:As,pov:Cs,pins:tl,full:nl,mini:()=>Pe(2),zin:()=>Sn(.84),zout:()=>Sn(1.19),close:qe,okay:qe};document.addEventListener("click",s=>{let t=s.target.closest("button");if(s.target===Ei)return qe();if(t)if(t.dataset.mode!=null){let e=+t.dataset.mode;e===1&&H!==1&&(fe=40,de=55,ue=119,jt=1.055,Rt=-.145),Pe(e)}else t.dataset.info!=null?jo(+t.dataset.info):t.dataset.jump!=null?Ko(+t.dataset.jump):il[t.id]?.()});R("#paper canvas").onclick=s=>{let t=s.currentTarget.getBoundingClientRect();Ss([(s.clientX-t.left)/t.width*80,(s.clientY-t.top)/t.height*105])};var lt=null,Le={},Xe=0;function wi(){let s=Object.values(Le);return s.length>=2?Math.hypot(s[0][0]-s[1][0],s[0][1]-s[1][1]):0}ct.onpointerdown=s=>{ct.focus({preventScroll:!0}),ct.setPointerCapture(s.pointerId),Le[s.pointerId]=[s.clientX,s.clientY],Xe=wi(),lt={x:s.clientX,y:s.clientY,turn:0,id:s.pointerId,pan:s.button===2||s.shiftKey}};ct.onpointermove=s=>{if(!lt||!Le[s.pointerId])return;Le[s.pointerId]=[s.clientX,s.clientY];let t=wi();if(Xe&&t){Sn(Xe/t),Xe=t,lt.turn=20;return}if(s.pointerId!==lt.id)return;let e=s.clientX-lt.x,n=s.clientY-lt.y;lt.x=s.clientX,lt.y=s.clientY,lt.turn+=Math.abs(e)+Math.abs(n),H?lt.pan?(fe=z(fe-(e*Math.cos(Rt)+n*Math.sin(Rt))*ue/innerHeight,0,80),de=z(de-(e*Math.sin(Rt)-n*Math.cos(Rt))*ue/innerHeight,0,105)):(Rt-=e*.006,jt=z(jt-n*.004,.3,1.49)):(Ct-=e*.005,ce=z(ce-n*.0035,ut?-.65:-.12,ut?1.22:.95)),st=!0,Re=performance.now()+145};ct.oncontextmenu=s=>s.preventDefault();ct.onpointerup=ct.onpointercancel=s=>{delete Le[s.pointerId],Xe=wi(),lt&&s.pointerId===lt.id&&(s.type==="pointerup"&&H===1&&lt.turn<5&&(()=>{let x=s.clientX*ct.width/innerWidth,y=s.clientY*ct.height/innerHeight,p=ts(x,y);for(let j=0;j<5&&p;j++)p=ts(x,y,ss(...p));Ss(p)})(),lt=null,st=!0,Re=0)};ct.onwheel=s=>{s.preventDefault(),Sn(Math.exp(z(s.deltaY,-125,125)*.0016)),Re=performance.now()+148};var pe=R("#stick");function Rs(s){if(s.pointerId!==bi)return;let t=pe.getBoundingClientRect(),e=(s.clientX-t.x)/t.width*2-1,n=(s.clientY-t.y)/t.height*2-1,i=Math.max(.64,Math.hypot(e,n));Ce=[e/i,-n/i],pe.firstChild.style.transform="translate("+Ce[0]*35+"px,"+-Ce[1]*35+"px)"}pe.onpointerdown=s=>{pe.setPointerCapture(bi=s.pointerId),Rs(s)};pe.onpointermove=Rs;pe.onpointerup=pe.onpointercancel=()=>{bn()};addEventListener("blur",()=>{bn(),Le={}});addEventListener("resize",()=>{st=!0});addEventListener("keydown",s=>{if(s.code==="Escape"){he.hidden?H&&Pe(0):qe();return}if(!he.hidden){if(s.key==="Tab"){let t=Ie("#panel button");s.shiftKey&&document.activeElement===t[0]?(s.preventDefault(),t.at(-1).focus()):!s.shiftKey&&document.activeElement===t.at(-1)&&(s.preventDefault(),t[0].focus())}return}if(s.code==="Space"&&!H&&!s.altKey&&!s.ctrlKey&&!s.metaKey){s.preventDefault();if(!s.repeat)jumpNow();return}s.ctrlKey||s.altKey||s.metaKey||(s.code.startsWith("Arrow")&&s.preventDefault(),le[s.code]=!0,s.repeat||(s.code==="KeyM"&&Pe(H===2?0:2),s.code==="KeyV"&&!H&&Cs(),s.code==="KeyR"&&As(),s.code==="KeyF"&&H===0&&Es(),s.code==="KeyH"&&Ts()))});addEventListener("keyup",s=>le[s.code]=!1);var xs=performance.now();function Is(s){let t=z((s-xs)/1e3,.001,.095);xs=s;
+ if(!H&&!ride&&(rally.view||Math.hypot(G-11.5,k-80)<36)&&he.hidden&&s-rally.frame>38){
+  rally.clock+=Math.min(.09,(s-rally.frame)/1000);rally.frame=s;moveMatch();st=true;Re=s+125
+ }
+ if(ride){tickRide(t);vs(true);requestAnimationFrame(Is);return}if(hopTime>0){
  hopTime=Math.max(0,hopTime-t);
  const progress=hopTime/.72;
  hopY=4*1.04*progress*(1-progress);
@@ -4300,6 +4310,137 @@ function showPlans(){
  btns.forEach((btn,j)=>btn.onclick=()=>{if(j===3)return window.print();btns.forEach(b=>b.classList.toggle('active',b===btn));Ie('.sheet').forEach((el,k)=>el.toggleAttribute('hidden',j!==k));R('.drawScroll').scrollTo(0,0)})
 }
 
-function sl(){initWater();fs(),Mn=Ie("#markers button"),vi(R("#mini canvas"),!0),vi(R("#paper canvas")),At.forEach((s,t)=>{let e=Mn[t].cloneNode(!0);R("#paper").append(e),ys(e,s[5],s[6])}),Pe(0),vs(),R("#loading").remove(),requestAnimationFrame(Is)}R("#plans").onclick=showPlans;sl();if(location.hash==="#drain")openWater();if(location.hash==="#plaza-drain"){openWater();Ie('.copyTools button')[4].click()}if(location.hash==="#play-drain"){openWater();pickWater(4)}})();
+function ball(x,y,z0,rx,ry,rz,color,n=8,m=5){
+  const point=(i,j)=>{
+   const a=Math.PI*i/m-Math.PI/2,b=2*Math.PI*j/n;
+   return [x+rx*Math.cos(a)*Math.cos(b),y+ry*Math.sin(a),z0+rz*Math.cos(a)*Math.sin(b)]
+  };
+  for(let i=0;i<m;i++)for(let j=0;j<n;j++)
+   tt(point(i,j),point(i+1,j),point(i+1,j+1),color,point(i,j+1))
+ }
+const rally={pieces:[],clock:0,frame:-100,view:0,spots:[]};
+function makeMatch(){
+ function add(id,role){
+  const obj=et(0,0);obj.base=0;
+  rally.pieces.push({id,role,obj})
+ }
+ const brown='#935127',ink='#100f13',cream='#fff6d5';
+ for(let i=0;i<2;i++){
+  const skin=i?'#ffcd71':'#d99548',accent=i?'#ea5131':'#157e86';
+  add(i,'body');
+  ball(0,1,0,.65,.78,.60,skin,15,12);
+  ball(-.11,1.39,-.03,.49,.417,.46,skin,13,8);
+  for(let d of [-1,1]){
+   ball(.33*d,.21,.085,.212,.159,.287,cream);
+   ball(.33*d,.105,.1,.221,.078,.295,accent);
+   ball(.329*d,.28,.195,.18,.088,.15,accent);
+   ball(.413*d,.926,.472,.105,.048,.036,'#f58357');
+   for(let [x,y,q] of [[.53,1.26,.29],[.47,.69,.326],[.29,1.57,.296],[.33,.52,.344],[.6,1,.23]]){
+    ball(x*d,y,q,.032,.047,.026,brown,6,4);ball(x*d,y,-q,.032,.047,.026,brown,6,4)
+   }
+   if(!i){
+    ball(.254*d,1.17,.537,.254,.196,.103,'#08090e',14,8);
+    S(.26*d,1.29,.577,.53,.065,.091,ink);
+    Y([d*.48,1.28,.54],[d*.63,1.23,-.1],.032,ink);
+    Y([.256*d-.09,1.18,.636],[.256*d-.017,1.25,.635],.015,'#707487')
+   }else{
+    ball(.225*d,1.15,.565,.078,.122,.05,ink);
+    ball(.225*d-.014,1.198,.61,.024,.03,.016,cream);
+    if(d===1)ball(.0,1.508,0,.535,.078,.49,accent,16,6)
+   }
+   Y([0,.927,.609],[.093*d,.944,.601],.018,ink);
+   Y([.093*d,.944,.601],[.147*d,.99,.586],.018,ink)
+  }
+  if(!i)S(0,1.237,.613,.26,.064,.063,ink);
+  Y([-.55,.91,0],[-.78,.68,.23],.095,skin);
+  ball(-.79,.67,.24,.125,.14,.119,cream);
+  add(i,'arm');
+  Y([.52,.85,.02],[.79,.79,.34],.106,skin,7);
+  Y([.74,.77,.31],[1.19,.92,.5],.058,ink);
+  ball(.84,.8,.35,.142,.13,.13,cream);
+  function rim(a){return [1.46+.34*Math.cos(a),1.02+.433*Math.sin(a),.5]}
+  for(let j=0;j<16;j++)Y(rim(j*Gt/16),rim((j+1)*Gt/16),.043,accent);
+  for(let j=-3;j<=3;j++){
+   let v=j/4,h=Math.sqrt(1-v*v);
+   Y([1.46+.34*v,1.02-.43*h,.5],[1.46+.34*v,1.02+.43*h,.5],.009,cream,4);
+   Y([1.46-.34*h,1.02+.43*v,.5],[1.46+.34*h,1.02+.43*v,.5],.009,cream,4)
+  }
+  add(i,'shade');ball(0,.022,0,.68,.012,.48,'#32726f',12,2)
+ }
+ add(2,'tennis');ball(0,0,0,.124,.124,.124,'#e6ff26',10,7);
+ Y([0,-.135,0],[0,.135,0],.047,'#f5ff78');
+ add(2,'shade');ball(0,.014,0,.13,.01,.09,'#235969',8,2);
+ for(let p of rally.pieces){p.local=p.obj.p.map(q=>q.slice());p.obj.rad=2.6}
+}
+function moveMatch(){
+ const t=rally.clock/1.45,j=Math.floor(t),u=t-j;
+ const position=(id,at)=>11.5+1.12*Math.sin(at*1.57+id*.51);
+ function hit(turn){
+  let id=turn%2,d=id?-1:1,size=id?.57:1;
+  return [position(id,turn)+d*1.46*size,1.02*size,80-d*(5-.5*size)]
+ }
+ let a=hit(j),b=hit(j+1),v=u<.75?u/.75:(u-.75)*4;
+ let y=u<.75?a[1]*(1-v)+.123*v+6.35*v*(1-v):.123*(1-v)+b[1]*v+1.59*v*(1-v);
+ for(let i=0;i<2;i++){
+  const speed=Math.cos(t*1.57+i*.51),phase=Math.sin(t*12+i);
+  rally.spots[i]=[position(i,t),.072*Math.abs(phase*speed),i?85:75]
+ }
+ for(let {id,role,obj,local} of rally.pieces){
+  const size=id===1?.57:1,d=id===1?-1:1;
+  let [x,h,z0]=id===2?[a[0]+(b[0]-a[0])*u,y,a[2]+(b[2]-a[2])*u]:rally.spots[id];
+  if(role==='shade')h=0;
+  const phase=t-id-2*Math.round((t-id)/2);
+  const swing=role==='arm'?1.26*Math.sin(phase*5.2)*Math.exp(-phase*phase*5):0;
+  const c=Math.cos(swing),s=Math.sin(swing);
+  obj.x=x;obj.z=z0;
+  for(let k0=0;k0<local.length;k0++){
+   let [px,py,pz]=local[k0],q=obj.p[k0];
+   if(role==='arm'){
+    const dx=px-.52;px=.52+dx*c-pz*s;pz=dx*s+pz*c;
+    py+=.21*s
+   }
+   q[0]=x+d*px*size;q[1]=h+py*size;q[2]=z0+d*pz*size
+  }
+ }
+}
+function matchLabels(ctx){
+ if(H||!Wt&&!rally.view)return;
+ const scale=ct.width/innerWidth;
+ ctx.save();ctx.scale(scale,scale);ctx.textAlign='center';ctx.font='bold 13px sans-serif';
+ for(let i of [0,1]){
+  let [x,h,z0]=rally.spots[i],p=ke(x,h+(i?1.1:1.9),z0);
+  if(p[2]<1||p[2]>26)continue;
+  let xx=p[0]/scale,yy=p[1]/scale-19;
+  if(xx<30||xx>innerWidth-30||yy<40)continue;
+  ctx.fillStyle=i?'#783916':'#103c39';ctx.beginPath();ctx.roundRect(xx-35,yy-13,70,24,12);ctx.fill();
+  ctx.fillStyle='#fffae7';ctx.fillText(i?'작은감자':'대왕감자',xx,yy+4)
+ }
+ ctx.restore()
+}
+function watchRally(mode=1){
+ Ti(18.5,80,-Math.PI/2);rally.view=mode;document.body.classList.add('match');
+ R('#matchBar').hidden=false;Ie('#matchBar button').forEach((b,i)=>b.classList.toggle('chosen',mode===i+1));st=true
+}
+function stopRally(){
+ if(!rally.view)return;
+ rally.view=0;document.body.classList.remove('match');R('#matchBar').hidden=true;bn();st=true
+}
+function matchCam(){
+ const portrait=innerWidth<innerHeight;
+ let mode=rally.view;
+ let [x,y,z0,tx,ty,tz,fov]=mode===1?(portrait?[14.2,5.45,91.9,11.5,1,81.2,Math.max(65,2*Math.atan(.336*innerHeight/innerWidth)*180/Math.PI)]:[22.3,4.9,80,11.5,1,80,51]):mode===2?[13.5,2.45,79.9,rally.spots[0][0]+.46,1,75,portrait?Math.max(63,2*Math.atan(.315*innerHeight/innerWidth)*180/Math.PI):44]:[10,1.8,81.4,rally.spots[1][0]-.2,.65,85,portrait?51:36];
+ Object.assign(U,{x,y,z:z0,yaw:Math.atan2(tx-x,z0-tz),pitch:Math.atan2(y-ty,Math.hypot(tx-x,tz-z0)),fov})
+}
+function setupMatch(){
+ makeMatch();moveMatch();
+ let bar=document.createElement('div');bar.id='matchBar';bar.hidden=true;
+ for(let [i,title]of ['전체','대왕감자','작은감자','산책 복귀'].entries()){
+  const b=document.createElement('button');b.textContent=title;b.onclick=()=>i===3?stopRally():watchRally(i+1);bar.append(b)
+ }
+ document.body.append(bar);
+ window.addEventListener('keydown',e=>{if(rally.view){stopRally();if(e.code==='Escape')e.stopImmediatePropagation()}},true)
+}
+
+function sl(){initWater();fs(),setupMatch(),Mn=Ie("#markers button"),vi(R("#mini canvas"),!0),vi(R("#paper canvas")),At.forEach((s,t)=>{let e=Mn[t].cloneNode(!0);R("#paper").append(e),ys(e,s[5],s[6])}),Pe(0),vs(),R("#loading").remove(),requestAnimationFrame(Is)}R("#plans").onclick=showPlans;sl();if(location.hash==="#tennis")watchRally();if(location.hash==="#drain")openWater();if(location.hash==="#plaza-drain"){openWater();Ie('.copyTools button')[4].click()}if(location.hash==="#play-drain"){openWater();pickWater(4)}})();
 
 </script></body></html>
