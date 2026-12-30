@@ -3628,7 +3628,7 @@ void main() {
 ["주출입구","gate",...pn,40,99,3.6,"남쪽 주동선 · 폭 9m","남북 중심축","입구에서 중앙광장과 계단, 전망대를 한 축에 놓았어요. 길 양쪽의 나무가 광장 쪽으로 시선을 이끌어요."],
 ["중앙광장","pin",40,67,0,40,62.5,1.8,"폭 15m · 계획고 +10.3m","수목보호대 1 × 1m · 4개","서쪽 운동장과 동쪽 놀이터를 잇는 중심이에요. 북쪽을 보면 계단과 바로 옆의 지그재그 램프가 보여요."],
 ["운동장","aerial",18.5,57,Math.PI,18.5,59,2,"다목적 운동공간 28 × 40m","테니스 코트 24 × 11m","남북으로 긴 코트 두 면을 나란히 배치했어요. 코트 사이와 가장자리의 배수로를 찾아보세요."],
-["놀이터","person",59.5,64,Math.PI,59.5,66,3.6,"놀이시설 6종","탄성 포장 · 배수시설","입구에서 놀이기구 버튼을 눌러 직접 타 보세요. 3연식 시소, 2연식 그네, 두 줄 미끄럼틀, 4단 철봉, 정글짐, 회전무대를 둘러보세요."],
+["놀이터","person",49.7,68.25,2.91,59.5,76,3.6,"놀이시설 6종","탄성 포장 · 배수시설","중앙광장에서 음수대 옆으로 들어와 놀이기구 타기 버튼을 눌러 직접 타 보세요. 3연식 시소, 2연식 그네, 두 줄 미끄럼틀, 4단 철봉, 정글짐, 회전무대를 둘러보세요."],
 ["전망쉼터","eye",40,36,Math.PI,37,36,3.6,"전망 및 휴게공간 · +14.5m","퍼걸러 3 × 5m · 2개","남쪽으로 시선을 돌리면 광장과 주출입구가 한 줄로 보여요. 공원 전체에 벤치 20개와 음수대 1개를 배치했어요."],
 ["산책로","walk",68,29,.65,66,31,3,"순환 산책로 · 폭 2m","북동쪽 산책 출입구","전망대에서 숲을 따라 내려가면 동쪽 부출입구와 만나요. 경사지에 모아 심은 관목과 경계의 상록수를 살펴보세요."],
 ["부출입구","gate",78,62,-Math.PI/2,74,62,2.2,"동쪽 부동선 · 폭 4m","도로변 완충녹지 3m 이상","놀이터 북쪽 길을 따라 서쪽으로 걸으면 중앙광장이에요. 오른쪽 숲길은 전망쉼터로 이어져요."],
@@ -3723,11 +3723,9 @@ function paving(){
  }
  W(48,66,23,21,'#db8b61');mt(w,48.3,66.3,22.4,20.4,1.5,'#ffcc87');
  for(let [x,y,r,c]of [[53.5,71.3,3.8,'#ff996e'],[64,71.3,3.6,'#80ccbc'],[53.5,82,3.6,'#77bcb7'],[67.7,82,2.7,'#f7a46c'],[62.7,82,2.3,'#ffe596']])E(w,x,y,r,r,c);
- W(57.5,64,4,2.5,'#eed2a5');W(57.5,66,4,21,'#fff0bb');W(48,75.5,23,2.5,'#fff0bb');
- W(44,75.5,4.4,2.5,'#eed2a5');
- for(let j=65;j<=85;j+=2)for(let d of [-1,1])E(w,59.5+d*1.65,j,.11,.11,'#d49a50');
- for(let j=0;j<3;j++)stripe([[58.8,64.6+j],[59.5,65.1+j],[60.2,64.6+j]],'#198179',.17);
- for(const [x,y,len]of [[18.5,54,40],[48,66,21],[71,66,21],[34.7,70,35]]){
+ W(47.45,66.45,1.1,3.5,'#ffcc87');
+ W(46,64.75,1.3,1.25,'#d4c3a3');
+ for(const [x,y,len]of [[18.5,54,40],[48,70,17],[71,66,21],[34.7,70,35]]){
   W(x-.12,y,.24,len,'#687876');for(let j=0;j<len;j+=.15)W(x-.12,y+j,.24,.05,'#b1beb7')
  }
  for(let i=0;i<42000;i++)E(w,m(0,80),m(0,105),m(.015,.084),m(.012,.05),I(['#fffdcc31','#1e53421c']));
@@ -3797,9 +3795,9 @@ function facilities(){
   for(let j=-7;j<=7;j++)S(j*.34,2.75,0,.22,.17,3,us);
   Ot(x,y,4,2.4,a,.54)
  }
- for(const [x,y,a] of [[30.1,32.95,Math.PI],[32.3,32.95,Math.PI],[35.9,32.95,Math.PI],[38.1,32.95,Math.PI],[41.5,32,Math.PI],[47.4,34,1.57],[47.4,37,1.57],[47.4,40,1.57],[7,54.6],[10,54.6],[13,54.6],[16,54.6],[5.6,62,1.57],[5.6,65,1.57],[49,70,1.57],[49,73,1.57],[49,80,1.57],[49,83,1.57],[54,86,Math.PI],[65,86,Math.PI]])zo(x,y,a||0);
- zone(46.1,68.6,.75,.65);nt(0,0,.84,.49,'#b8b6a2');S(0,.89,0,.76,.13,.6,metal);nt(0,-.18,.32,.07,blue,.9);S(0,1.2,-.045,.08,.08,.32,blue);
- for(const [x,y,title]of [[46,99,'뾰족근린공원'],[30,57,'다목적 운동장'],[55,65.4,'놀이터 →'],[30,41.5,'전망쉼터'],[46,56,'↗ 전망 램프']]){
+ for(const [x,y,a] of [[30.1,32.95,Math.PI],[32.3,32.95,Math.PI],[35.9,32.95,Math.PI],[38.1,32.95,Math.PI],[41.5,32,Math.PI],[47.4,34,1.57],[47.4,37,1.57],[47.4,40,1.57],[7,54.6],[10,54.6],[13,54.6],[16,54.6],[5.6,62,1.57],[5.6,65,1.57],[49,71.4,1.57],[49,74.4,1.57],[49,80,1.57],[49,83,1.57],[54,86,Math.PI],[65,86,Math.PI]])zo(x,y,a||0);
+ zone(46.65,65.35,.75,.65);nt(0,0,.84,.49,'#b8b6a2');S(0,.89,0,.76,.13,.6,metal);nt(0,-.18,.32,.07,blue,.9);S(0,1.2,-.045,.08,.08,.32,blue);
+ for(const [x,y,title]of [[46,99,'뾰족근린공원'],[30,57,'다목적 운동장'],[54,65.4,'어린이 놀이터'],[30,41.5,'전망쉼터'],[46,56,'↗ 전망 램프']]){
   et(x,y);for(const d of [-1,1])nt(d*1.44,0,1.82,.114,ae);xn(x,y,1.06,title,3.4,'#175c51');ht(x,y,3.4,.25,1.72)
  }
 }
@@ -3842,7 +3840,7 @@ function vi(s,t=false){
  }
  for(const [x,y]of Fo)mt(e,x-.87,y-.27,1.74,.54,.1,'#674025');
  for(const [x,y,dx,dy] of [[31.2,33.35,5,3],[37,33.35,5,3]])mt(e,x-dx/2,y-dy/2,dx,dy,.3,'#8d583e');
- for(const [x,y]of [[54,71],[65,71],[60,71],[54,82],[65,82],[59,78.5]])E(e,x,y,1.12,1.12,'#be5030');
+ for(const [x,y]of [[53.5,71],[64,71],[69.5,71],[53.5,82],[67.7,82],[62.7,82]])E(e,x,y,1.12,1.12,'#be5030');
  ot(e,[[0,0],[80,0],[0,45]],'#f5f1e3');
  if(!t){e.fillStyle='#183e39';e.font='bold 3px sans-serif';e.fillText('N ↑',6,9);e.fillText('0        10 m',6,20);e.fillRect(6,16,10,.35)}
  e.restore()
@@ -3860,7 +3858,7 @@ function ds(s,t,e,n,i,r,a,o){let[l,c]=ke(t,e,n),[,h]=ke(t,e+1.83,n);s.save();let
  <div id="shade" hidden></div><aside id="panel" hidden><div id="content"></div>${Kt("close","close","닫기")}</aside><div id="toast" hidden></div>
  `}var ms='<div class="keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></div> 이동 <em></em>'+it("mouse",18)+" 드래그로 시점 회전 <em></em> <kbd>Shift</kbd> 달리기 <em></em> <kbd>Space</kbd> 점프";var R=s=>document.querySelector(s),ct=R("#view"),Yu=R("#ui"),[G,k,Ct]=pn,oe=!0,ce=.205,H=0,jt=1.055,Rt=-.145,ue=119,ut=!1,yn=5.26,fe=40,de=55,le={},Ce=[0,0],Mi=0,Si=0,We=0,st=!0,vn=!1;function vs(s=!1){let t=innerWidth,e=innerHeight,n=Math.min(s?.92:1.52,(s?1010:1880)/t,(s?720:1370)/e),i=ride?ride.lift:ss(G,k);if(ride){let a=5.4;Object.assign(U,{x:G-Math.sin(Ct)*a,z:k+Math.cos(Ct)*a,yaw:Ct,y:i+3.03,pitch:.4,fov:innerWidth<innerHeight?65:54})}else if(H){let a=ue*Math.max(1,.85*e/t);Object.assign(U,{x:fe-a*Math.cos(jt)*Math.sin(Rt),z:de+a*Math.cos(jt)*Math.cos(Rt),yaw:Rt,y:3+a*Math.sin(jt),pitch:jt,fov:56})}else{let a=ut?0:yn;if(a){for(let o=.24;o<a;o+=.2)if(He(G-Math.sin(Ct)*o,k+Math.cos(Ct)*o,.05,1.2+o*.42)){a=Math.max(.9,o-.28);break}}Object.assign(U,{x:G-Math.sin(Ct)*a,z:k+Math.cos(Ct)*a,yaw:Ct,y:i+hopY*(ut?1:.27)+(ut?1.61:1.1+.4*a+Math.max(-.34,(ce-.225)*a)),pitch:ut?ce-.225:ce,fov:t/e<1?68:56})}ns(ct,Math.round(t*n),Math.round(e*n));let r=ct.getContext("2d");!H&&!ut&&U.y>2.01&&ds(r,G,i,k,Mi,We,Si,Ct),st=!1,Ms()}var Wt=!0,gs,Mn;var _s=-1;var bi=null,Re=0,Ie=s=>Array.from(document.querySelectorAll(s));ps();var Zo=R("#map"),Jo=R("#content"),he=R("#panel"),Ei=R("#shade"),Qt=s=>{let t=R("#toast");t.innerText=s,t.hidden=!1,clearTimeout(gs),gs=setTimeout(()=>t.hidden=!0,1900)};function ys(s,t,e){s.style.left=t/80*100+"%",s.style.top=e/105*100+"%"}function $o(){
  let best=Infinity,idx=0;At.forEach((p,i)=>{let d=Math.hypot(G-p[5],k-p[6]);if(d<best){idx=i;best=d}});
- R('.where span').textContent=At[idx][0]
+ R('.where span').textContent=G>=46&&G<=71&&k>=66&&k<=87?"놀이터":At[idx][0]
 }
 function Ms(){offer();$o();for(let n of Ie("#smallMap i,#paper i"))ys(n,G,k),n.style.transform="rotate("+Ct+"rad)";if(H===2)return;let s=[],t=At.map(p=>[p[5],p[7]+ss(p[5],p[6]),p[6]]),e=[];for(let n=0;n<At.length;n++){let i=Mn[n];if(i.hidden=!0,!Wt)continue;let[r,a,o]=ke(...t[n]),l=r/ct.width*innerWidth,c=a/ct.height*innerHeight-25;!H&&n===3&&o<12||!H&&n===0&&o<13||o<2.6||!H&&o>65||l<72||l>innerWidth-72||c<(innerWidth<715?170:139)||c>innerHeight-100||e.push([l,c,o,n])}e.sort((n,i)=>n[2]-i[2]);for(let[n,i,r,a]of e){if(s.some(l=>Math.abs(n-l[0])<132&&Math.abs(i-l[1])<75)||s.length>=(H?7:3))continue;let o=Mn[a];o.hidden=!1,o.style.left=n+"px",o.style.top=i+"px",s.push([n,i])}}let hopTime=0,hopY=0;
 function jumpNow(){
