@@ -1,0 +1,54 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>한평정원 · 조경기사 공부방</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f7ef;color:#193f33;font:16px/1.6 system-ui,sans-serif;word-break:keep-all}main{max-width:940px;margin:auto;padding:0 18px}header,section,nav{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{padding:22px 0;font-size:20px}small,footer{font-size:14px;color:#536b60}article{background:#184c3c;color:white;border-radius:24px;padding:34px;position:relative;overflow:hidden}svg{position:absolute;right:0;bottom:0;width:46%}h1{font-size:clamp(26px,4vw,38px);letter-spacing:-1.5px;margin:6px 0 22px}button,select{cursor:pointer;background:white;color:inherit;border:1px solid #d7ded5;border-radius:12px;font:inherit;padding:12px 17px}button:hover,select:hover{border-color:#488260}button:disabled{cursor:default;opacity:1}article button{background:#e0f590;color:#184535;font-weight:bold;border:none}nav{margin:24px 0 14px}aside{background:white;border-radius:20px;padding:clamp(18px,4vw,36px);border:1px solid #dfe5db}h2{font-size:22px;letter-spacing:-.6px}progress{width:100%;height:8px;accent-color:#39845c}aside button{width:100%;text-align:left;margin:5px 0}button.good{background:#e1f5df;border-color:#478749}button.bad{background:#ffede3;border-color:#d68e73}button.next{background:#184c3c;color:white;text-align:center}footer{padding:22px 0;text-align:center}p{line-height:1.8} @media(max-width:650px){article{padding:22px 18px 70px}svg{width:185px}h2{font-size:19px}nav button,select{font-size:14px;padding:10px}header small{font-size:12px}}
+</style>
+<main><header><b>⚘ 한평정원</b><small>조경기사 필기 공부방</small></header>
+<article><span id="stats"></span><h1>오늘도 한 문제씩,<br>정원을 가꾸듯이.</h1><button onclick="start('random')">랜덤 5문제 풀기 →</button>
+<svg viewBox="0 0 420 255" aria-hidden="true"><circle cx="288" cy="68" r="41" fill="#ffdd94"/><path fill="#49886e" d="M0 255Q110 80 250 147T450 70V255Z"/><path fill="#91b76b" d="M15 255Q220 205 420 127V255Z"/><path fill="#efe0ac" d="M230 255Q125 214 251 185Q301 170 238 153Q340 171 270 193Q190 214 315 255Z"/><g fill="#c6da85"><ellipse cx="124" cy="106" rx="44" ry="81"/><ellipse cx="63" cy="148" rx="29" ry="52"/></g><path fill="#123c32" d="M306 180L350 42L397 180Z"/><path stroke="#193f33" stroke-width="4" fill="none" d="M124 220V80M124 150L99 123M124 128L145 99M63 232V141M350 205V112"/><path fill="#68a16b" d="M0 255Q80 187 172 255M320 255Q368 188 430 210V255"/></svg></article>
+<nav><select aria-label="과목 선택" id="subject" onchange="start('study')"><option>전체 과목</option></select><button id="review" onclick="start('wrong')"></button></nav>
+<aside id="quiz" aria-live="polite"></aside><footer id="note">직접 만든 연습문제 12개 · 학습 기록은 이 브라우저에 저장돼요.</footer></main>
+<script>
+const subjects=['조경사','조경계획','조경설계','조경식재','조경시공구조학','조경관리론'];
+const data=[
+['베르사유 궁전 정원의 중심축과 기하학적인 화단은 어떤 양식의 특징일까?','프랑스 평면기하학식|영국 자연풍경식|일본 고산수식|이탈리아 노단식',0,'프랑스 정형식 정원은 긴 중심축을 기준으로 대칭과 질서를 강조해.'],
+['돌과 모래로 산과 물을 상징적으로 표현하는 일본 정원 양식은?','다정|노단식|고산수식|풍경식',2,'고산수는 실제 물을 쓰지 않고 자갈이나 모래의 결로 물의 흐름을 표현해.'],
+['공원 입구 위치를 정하기 위해 주민들이 실제로 걷는 경로를 파악하려면?','토양 산도 측정|보행 동선 관찰|수목 수령 조사|일조 시간 측정',1,'보행 궤적과 통행량을 기록하면 사람들이 자주 이용하는 접근 경로를 알 수 있어.'],
+['같은 축척과 같은 등고선 간격의 지도에서 등고선이 가장 촘촘한 곳은?','평지|가장 낮은 곳|가장 높은 곳|경사가 가장 급한 곳',3,'같은 높이 차이를 더 짧은 수평 거리에서 오르므로 경사가 급해.'],
+['축척 1/200인 평면도에서 길이 4cm인 산책로의 실제 길이는?','2m|8m|20m|80m',1,'4cm × 200 = 800cm = 8m야.'],
+['실제 폭이 3m인 길을 1/100 도면에 그릴 때 폭은?','3mm|30cm|3cm|1cm',2,'3m를 300cm로 바꾸고 100으로 나누면 3cm야.'],
+['겨울에도 잎을 유지하는 차폐용 수종으로 가장 알맞은 것은?','은행나무|느티나무|산딸나무|사철나무',3,'사철나무는 상록활엽수라서 겨울에도 잎이 남아. 나머지는 낙엽수야.'],
+['20m 직선 구간 양 끝에 한 그루씩 포함해 5m 간격으로 심으면 총 몇 그루일까?','5그루|4그루|6그루|3그루',0,'20 ÷ 5 = 4구간이야. 양 끝을 포함하므로 한 그루를 더해.'],
+['가로 5m, 세로 4m인 포장면에 두께 15cm로 깔 재료의 설계 부피는? 할증은 제외해.','0.3㎥|30㎥|3㎥|300㎥',2,'두께 15cm는 0.15m야. 5 × 4 × 0.15 = 3㎥야.'],
+['수평 거리 25m, 높이 차 1m인 경사로의 평균 경사율은?','2%|4%|5%|25%',1,'높이 차를 수평 거리로 나누고 100을 곱하면 돼. 1 ÷ 25 × 100 = 4%야.'],
+['수목 주변 토양에 유기물 멀칭을 했을 때 기대하는 효과는?','수분 증발 감소|토양 다짐 증가|뿌리 노출 증가|잡초 생장 촉진',0,'멀칭재가 흙 표면을 덮어 수분 증발을 줄이고 잡초 발생을 억제해.'],
+['이용객이 많아 잔디밭 토양이 단단해졌을 때 공기와 물이 잘 통하도록 하는 작업은?','꽃솎기|순지르기|적과|통기 작업',3,'통기 작업은 토양에 구멍을 내어 뿌리 주변의 공기 교환과 물의 침투를 도와줘.']
+];
+const el=id=>document.getElementById(id),box=el('quiz'),sel=el('subject'),key='garden-v1';
+subjects.forEach(s=>sel.add(new Option(s,s)));
+let record={},ids,pos,score,mode;
+try{record=JSON.parse(localStorage.getItem(key)||'{}')}catch{}
+function update(){
+el('stats').textContent='최근 정답 '+Object.values(record).filter(Boolean).length+' / 12문제';
+el('review').textContent='오답노트 '+Object.values(record).filter(v=>!v).length+'개'}
+function start(m){
+mode=m;pos=score=0;
+if(m!='study')sel.selectedIndex=0;
+ids=data.map((_,i)=>i).filter(i=>m=='wrong'?record[i]===false:!sel.selectedIndex||Math.floor(i/2)==sel.selectedIndex-1);
+if(m=='random'){for(let i=ids.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]]}ids=ids.slice(0,5)}
+draw()}
+function draw(){
+update();
+if(pos==ids.length){box.innerHTML='<h2>'+(pos?'학습 완료 · '+pos+'문제 중 '+score+'개 정답':'복습할 오답이 없어요.')+'</h2><button class="next" onclick="start(\'study\')">다시 공부하기</button>';return}
+let i=ids[pos],[q,a,c,e]=data[i];
+box.innerHTML='<section><b>'+({study:'기본 연습',wrong:'오답 복습',random:'랜덤 연습'})[mode]+' · '+subjects[Math.floor(i/2)]+'</b><small>'+(pos+1)+' / '+ids.length+'</small></section><progress value="'+pos+'" max="'+ids.length+'"></progress><h2>'+q+'</h2>';
+let buttons=a.split('|').map((s,j)=>{
+let b=document.createElement('button');b.textContent='①②③④'[j]+'  '+s;box.append(b);
+b.onclick=()=>{
+buttons.forEach(t=>t.disabled=true);buttons[c].className='good';let ok=j==c;if(ok)score++;else b.className='bad';
+record[i]=ok;try{localStorage.setItem(key,JSON.stringify(record))}catch{el('note').textContent='기록은 현재 화면에서만 유지돼요.'}
+update();box.querySelector('progress').value=pos+1;
+box.insertAdjacentHTML('beforeend','<p><b>'+(ok?'정답이에요!':'정답은 '+'①②③④'[c]+'번이에요.')+'</b><br>'+e+'</p><button class="next" onclick="pos++;draw();box.scrollIntoView()">'+(pos+1==ids.length?'결과 보기':'다음 문제 →')+'</button>');
+box.lastChild.focus()};
+return b})}
+start('study')
+</script></html>
