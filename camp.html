@@ -3930,7 +3930,9 @@ const lawnNine=(()=>{
    const theta=slot*arc+drift,r=radius+radial;
    const x=centerX+r*cos(theta),s=centerZ+r*sin(theta);
    // The forward vector in friend() is (-cos(turn), sin(turn)).
-   friend(id,x,s,y,Math.atan2(centerZ-s,x-centerX),scale,cap,draw);
+   const receive=crew[id].ready;
+   const jump=(id===4||id===7?.156:.119)*receive;
+   friend(id,x,s,y+jump,Math.atan2(centerZ-s,x-centerX),scale,cap,draw);
  }
  function localPoint(id,u,v,w){
    const a=crew[id],C=cos(a.turn),S=sin(a.turn);
@@ -4080,21 +4082,53 @@ const lawnNine=(()=>{
    }
  }
  function orb(x,y,d,r,c){solid(x,y,d,r,r,r,c,0,0,0,3)}
+ // Four nine-pass rounds. Each friend catches once per round; over four rounds
+ // each of the 36 possible pairs plays together once. No immediate return passes.
+ const relay=[7,2,6,8,4,3,5,0,1,7,6,4,2,5,8,1,3,0,7,4,5,6,1,2,0,8,3,7,5,1,4,0,6,3,2,8];
+ const interval=1.64,hold=.36;
+ // Local-space catch points: in front of paws, wings, tentacles or carried props.
+ const contacts=[
+   [0,.79,1.07],[-.15,.83,.94],[-.08,.81,1.01],[-.02,.59,1.13],
+   [0,.68,.98],[.36,.81,.93],[.01,.77,1.315],[.17,.76,.98],[.54,.85,.819]
+ ];
+ function rally(t){
+   const n=t/interval,i=Math.floor(n)%relay.length,elapsed=(n-Math.floor(n))*interval;
+   const from=relay[i],to=relay[(i+1)%relay.length];
+   const u=max(0,(elapsed-hold)/(interval-hold));
+   const liftOff=sin(PI*min(1,elapsed/hold));
+   const reaction=id=>id===from?1-min(1,u*5):id===to?max(0,1-5*(1-u)):0;
+   return {from,to,u,liftOff,reaction};
+ }
+ function volley(state,t){
+   const {from,to,u,liftOff}=state;
+   const hands=id=>localPoint(id,...contacts[id]);
+   const a=hands(from),b=hands(to),gap=hypot(b[0]-a[0],b[2]-a[2]);
+   const arcHeight=.71+gap*.173,up=4*u*(1-u),mix=i=>a[i]+(b[i]-a[i])*u;
+   const gameX=mix(0),gameY=mix(1)+arcHeight*up-.078*liftOff,gameZ=mix(2);
+   const spin=4.15*t,r=.287;
+   solid(gameX,gameY,gameZ,r,r,r,0xff544b,spin);
+   solid(gameX,gameY,gameZ,r+.005,.089,r+.005,milk,spin,spin*.78,.79);
+   solid(gameX,gameY,gameZ,.238,.19,.238,0x36bbcf,spin,spin*.78,.79);
+   const shadow=.324-.024*min(3.5,gameY);
+   solid(gameX,.021,gameZ,shadow,.014,shadow,0,0,0,0,1);
+ }
+
  function draw(){
    const dx=centerX-U.x,dz=centerZ-U.z,depth=dx*Pt-dz*It;
    if(H||Math.hypot(dx,dz)>44||depth< -8||abs(dx*It+dz*Pt)>max(0,depth)*pt/N+11){
      for(const f of crew)f.visible=false;return
    }
    const t=time;
-   const stride=t*2.04,swing=sin(stride),pass=.5-.5*cos(stride);
+   const stride=t*2.04,swing=sin(stride),play=rally(t);
+   for(const f of crew)f.ready=play.reaction(f.id);
    const pony=0xc16934,hoof=0x542f27;
-   // Pony and squirrel keep a striped ball in the air.
+   // The pony and squirrel reach forward on their turns.
    circle(0,-2,.2*hop(stride+1.6),1.06,2.27,B=>{
      body(B,pony,0xffd895,null,.108*sin(2*stride));
      for(const i of side){
-       const reach=i===1?.24-.2*cos(stride):-.04+.13*swing;
-       B(i*.432,.615+reach,.23,.155,.305,.17,pony,i*.57,.34);
-       B(i*.534,.44+reach*1.9,.44,.167,.164,.161,hoof);
+       const reach=(i===1?.24-.2*cos(stride):-.04+.13*swing)*(1-crew[0].ready)+.14*crew[0].ready;
+       B(i*(.432-.083*crew[0].ready),.615+reach,.23+.31*crew[0].ready,.155,.305,.17,pony,i*.57,.34);
+       B(i*(.534-.25*crew[0].ready),.44+reach*1.9,.44+.41*crew[0].ready,.167,.164,.161,hoof);
        B(i*.286,.118,.348+i*.108*sin(2*stride),.204,.114,.19,hoof);
        B(i*.404,1.869,0,.145,.291,.128,pony,-i*.27);
        B(i*.404,1.894,.071,.093,.184,.08,0xef9270,-i*.27);
@@ -4124,6 +4158,7 @@ const lawnNine=(()=>{
        eye(B,.291*i,1.48,.503,.108);
        B(i*.414,1.288,.606,.127,.057,.036,blush);
        B(i*.389,.724+.145*swing,.308,.163,.297,.144,nut,-i*.48);
+       if(i<0)B(-.392,.717+.125*swing*(1-crew[1].ready),.419+.369*crew[1].ready,.161,.151,.196,nut);
      }
      smile(B,1.117,.626);B(0,1.294,.536,.176,.108,.123,milk);littleNose(B,1.321,.655,0x873d27);
      tuft(B,0xe67826,0,1.945,.045);
@@ -4131,15 +4166,6 @@ const lawnNine=(()=>{
      B(.52,.738+.14*swing,.457,.21,.117,.173,0x70361d);
      B(.546,.854+.14*swing,.452,.035,.058,.034,0x492515,-.35);
    },.026*swing,.064*cos(stride));
-   // Toss the ball across the gap between the two players, not the old rows.
-   const ponyPaw=localPoint(0,.12,.87,.95),nutPaw=localPoint(1,-.12,1.12,.99);
-   const between=axis=>ponyPaw[axis]*(1-pass)+nutPaw[axis]*pass;
-   const gameX=between(0)-.39*sin(PI*pass),gameZ=between(2),
-         gameY=between(1)+1.81*4*pass*(1-pass);
-   solid(gameX,gameY,gameZ,.274,.274,.274,0xff635d,stride);
-   solid(gameX,gameY,gameZ,.279,.082,.279,milk,stride,2*stride,.86);
-   solid(gameX,gameY,gameZ,.232,.184,.232,0x43c2d1,stride,2*stride,.86);
-   solid(gameX,.02,gameZ,.33,.014,.29,0,0,0,0,1);
    // A paddled tail, two incisors and a wand that releases a stream of bubbles.
    const paddle=0x8a411d,wood=0x5b2921,blow=sin(t*2.6);
    circle(2,1,0,1.035,2.01,B=>{
@@ -4157,6 +4183,7 @@ const lawnNine=(()=>{
      }
      B(0,1.291,.62,.154,.099,.095,0x401e1c);B(-.056,1.321,.71,.04,.019,.016,0xffdfa6);
      B(-.409,.72,.304,.133,.252,.147,paddle,-.74);
+     B(-.396,.733,.38+.43*crew[2].ready,.126,.137,.146,wood);
      B(-.27,.576,.515,.123,.227,.12,0x29c3c9);B(-.27,.786,.514,.139,.041,.14,0xfde777);
      B(.48,.791+.104*blow,.331,.136,.302,.14,paddle,-.5);
      B(.589,.965+.09*blow,.486,.141,.14,.133,wood);
@@ -4240,11 +4267,11 @@ const lawnNine=(()=>{
      smile(B,1.102,.571,.084);littleNose(B,1.262,.626);
      B(-.419,.561,.252,.143,.302,.146,calico,-.68,.23);
      B(-.289,.437,.459,.158,.15,.141,milk);
-     const w=sin(t*3.2);
+     const w=sin(t*3.2)*(1-crew[5].ready);
      B(.461,.804+.206*w,.245,.145,.307,.167,milk,-.868);
-     B(.701+.066*w,1.036+.345*w,.407,.181,.194,.142,milk);
-     B(.705+.066*w,1.01+.345*w,.541,.094,.076,.024,pink);
-     for(const j of [-1,0,1])B(.701+.066*w+j*.083,1.126+.345*w-.03*abs(j),.51,.031,.039,.021,pink);
+     B(.701+.066*w,1.036+.345*w,.407+.264*crew[5].ready,.181,.194,.142,milk);
+     B(.705+.066*w,1.01+.345*w,.541+.264*crew[5].ready,.094,.076,.024,pink);
+     for(const j of [-1,0,1])B(.701+.066*w+j*.083,1.126+.345*w-.03*abs(j),.51+.264*crew[5].ready,.031,.039,.021,pink);
      B(0,.742,.408,.083,.079,.064,honey);
    },.037*sin(t*2.25),.142*cos(t*2.25));
    // Owl raises a tiny camera to one eye, then clicks the shutter.
@@ -4308,7 +4335,7 @@ const lawnNine=(()=>{
        B(i*.785,.93+fp*.184,-.257,.612,.247,.121,0xfffcf0,i*(.626+fp*.566),0,i*.222);
        B(i*.755,.679+fp*.166,-.254,.467,.223,.099,0xffe8e5,i*(-.157+fp*.47),0,i*.228);
        B(i*.449,.655,.271,.158,.279,.164,dark,-i*(1.05+.34*sin(5*t)));
-       B(i*.635,.665+.18*sin(t*5),.314,.167,.144,.165,dark);
+       B(i*(.635-.251*crew[7].ready),.665+.18*sin(t*5)*(1-crew[7].ready),.314+.422*crew[7].ready,.167,.144,.165,dark);
        B(i*.298,1.845,.142,.034,.282,.037,0x542521,-i*.431);
        B(i*.421,2.097,.147,.127,.13,.122,honey);
      }
@@ -4317,6 +4344,8 @@ const lawnNine=(()=>{
      blushes(B,1.229,.423,.465,0xff8957);smile(B,1.17,.585,.116);
      band(B,.777,.413,0xffac17);
    },.084*sin(a1)+.035,.191*cos(a1));
+   // Compute the pass after every moving model has its current pose.
+   volley(play,t);
    for(let j=0;j<10;j++){
      const b=(.292*t+j*.2+(j%2?.21:0))%1,side1=j%2?1:-1;
      const [cx,cy,cz]=side1>0?localPoint(2,.717,1.583+.129*blow,.512):localPoint(3,.938,1.533+stretch,.334);
